@@ -32,48 +32,6 @@ export function DrawPath(props) {
   return <path ref={ref} pathLength="1" {...props} />;
 }
 
-// Infinite horizontal ticker. The strip loops at half its width and speeds
-// up while the page is being scrolled.
-export function Marquee({ children, speed = 0.35, className = "" }) {
-  const boxRef = useRef(null);
-  const trackRef = useRef(null);
-  const state = useRef({ x: 0, lastY: 0, v: 0 });
-
-  useEffect(() => {
-    state.current.lastY = scrollY;
-  }, []);
-
-  useFrameWhileVisible(
-    boxRef,
-    () => {
-      const s = state.current;
-      const d = scrollY - s.lastY;
-      s.lastY = scrollY;
-      s.v += (d - s.v) * 0.08;
-      const boost = 1 + Math.min(Math.abs(s.v) * 0.12, 4);
-      const track = trackRef.current;
-      const half = track.scrollWidth / 2;
-      s.x -= speed * boost;
-      if (s.x <= -half) s.x += half;
-      track.style.transform = `translate3d(${s.x}px,0,0)`;
-    },
-    { enabled: !prefersReducedMotion() },
-  );
-
-  return (
-    <div ref={boxRef} className="overflow-hidden py-[18px]">
-      <div ref={trackRef} className={`flex w-max whitespace-nowrap ${className}`}>
-        {/* Four copies, so one half is always wider than the screen. */}
-        {[0, 1, 2, 3].map((k) => (
-          <div key={k} aria-hidden={k > 0 || undefined} className="flex">
-            {children}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // Slides its row of children sideways as the parent section scrolls past.
 export function Drift({ children, className = "" }) {
   const ref = useRef(null);

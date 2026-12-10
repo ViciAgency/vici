@@ -9,12 +9,12 @@ export default function Services() {
           <div>
             <h2 className="h2">What we&nbsp;do</h2>
             <p className="mt-6 mb-0 max-w-[340px] text-base leading-normal text-soft">
-              Tell us where you are. We&apos;ll tell you where to&nbsp;start.
+              Most stores we see have one of these&nbsp;problems.
             </p>
             <p className="meta mt-8 mb-0 leading-[1.8] text-dim-2">
-              Design · Development · Audits
+              New Shopify builds · Instagram selling
               <br />
-              Care &amp; support · Email &amp;&nbsp;automation
+              Fixes &amp; updates · Audits · Monthly&nbsp;care
             </p>
           </div>
 
@@ -38,9 +38,9 @@ export default function Services() {
             ))}
             <div className="border-t border-line-2 pt-6 text-[15px] text-soft">
               <a href="#contact" className="link-muted">
-                Not sure? Start with a &nbsp;
+                Not sure? Start with a{" "}
                 <span className="relative ml-0.5 inline-block text-white">
-                  free mini audit
+                  free store check
                   <svg
                     viewBox="0 0 200 60"
                     preserveAspectRatio="none"

@@ -7,10 +7,10 @@ export default function Manifesto() {
       <div className="wrap section-y-lg text-center">
         <div className="meta mb-10 text-dim-3">Why Vici</div>
         <div className="text-[length:clamp(64px,12.5vw,220px)] leading-[0.86] font-semibold tracking-[-0.07em]">
-          Weeks,
+          Hours,
           <br />
           <span className="relative inline-block">
-            not months.
+            not days.
             <svg
               viewBox="0 0 710 40"
               preserveAspectRatio="none"
@@ -28,9 +28,18 @@ export default function Manifesto() {
           </span>
         </div>
         <p className="mx-auto mt-10 mb-0 max-w-[760px] text-[length:clamp(20px,1.8vw,28px)] leading-[1.3] tracking-[-0.02em] text-balance text-dim-2">
-          A great website shouldn&apos;t take forever,
+          Our{" "}
+          <span className="ai-highlight whitespace-nowrap">
+            <span className="ai-spark mr-[0.15em] text-[0.8em]" aria-hidden="true">
+              ✦
+            </span>
+            <span className="ai-shimmer">AI-native workflow</span>
+          </span>{" "}
+          takes care of the&nbsp;busywork.
           <br />
-          or cost a&nbsp;fortune.
+          <span className="font-medium text-white">
+            Updating your store shouldn&apos;t feel like a&nbsp;project.
+          </span>
         </p>
         <div className="mx-auto mt-[72px] grid max-w-[860px] border-y border-line-2 sm:grid-cols-3">
           {stats.map((s, i) => (

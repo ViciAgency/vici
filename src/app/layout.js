@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
@@ -18,17 +18,25 @@ const spaceGrotesk = Space_Grotesk({
   weight: "700",
 });
 
+// Japanese text (e.g. the 東京 label). Not preloaded: the browser only fetches
+// the slices of the font that the page actually uses.
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-noto-jp",
+  weight: ["500"],
+  preload: false,
+});
+
 export const metadata = {
-  title: "Vici — Independent web studio in Tokyo",
+  title: "Vici — Shopify agency in Tokyo",
   description:
-    "Vici is a two-person studio in Tokyo that designs, builds and looks after websites and online stores for small businesses.",
+    "We build and manage Shopify stores for restaurants and food businesses in Tokyo.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${notoSansJp.variable}`}
     >
       <body>{children}</body>
     </html>
