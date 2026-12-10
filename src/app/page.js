@@ -1,5 +1,6 @@
-import Process from "@/components/process";
 import Contact from "@/components/sections/contact";
+import Conversation from "@/components/sections/conversation";
+import Faq from "@/components/sections/faq";
 import Header from "@/components/sections/header";
 import Hero from "@/components/sections/hero";
 import Manifesto from "@/components/sections/manifesto";
@@ -11,19 +12,24 @@ import Tools from "@/components/sections/tools";
 
 export default function Home() {
   return (
-    // overflow: clip (not hidden) so the pinned "How it works" section can still stick.
+    // overflow: clip (not hidden) stops the sideways-moving strips from causing
+    // horizontal scroll, without breaking position: sticky inside the page.
     <div className="w-full overflow-clip bg-ink font-sans text-ink">
       <Header />
       <main>
-        <Hero />
+        {/* TEMPORARY: five hero layouts to compare. */}
+        {[1, 2, 3, 4, 5].map((o) => (
+          <Hero key={o} option={o} />
+        ))}
         <Tools />
         <Tokyo />
         <Pricing />
         <Manifesto />
         <Services />
-        <Process />
+        <Conversation />
         <SmallOnPurpose />
         <About />
+        <Faq />
         <Contact />
       </main>
     </div>

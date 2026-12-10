@@ -8,12 +8,14 @@ export default function Tokyo() {
       <div className="wrap pt-[clamp(80px,9vw,140px)]">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="meta mb-6 text-dim-3">Tokyo</div>
-            <h2 className="h2 max-w-[900px]">Made for the small businesses that make&nbsp;Tokyo.</h2>
+            <div className="mb-6 font-jp text-xs font-medium tracking-[0.12em] text-[#707070]" lang="ja">
+              東京
+            </div>
+            <h2 className="h2 max-w-[900px]">Tokyo is the busiest food city in the&nbsp;world.</h2>
           </div>
           <p className="m-0 max-w-[340px] text-base leading-normal text-soft">
-            The ramen counters, flower shops and corner cafés. They deserve websites as good as the
-            big brands&nbsp;get.
+            Your time is better spent on your guests than on your Shopify settings.
+            <span className="mt-4 block font-medium text-white">Leave the store to&nbsp;us.</span>
           </p>
         </div>
       </div>
@@ -30,7 +32,7 @@ export default function Tokyo() {
                 fill
                 sizes={`${p.w}px`}
                 placeholder="blur"
-                className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]"
+                className="object-cover grayscale transition-[transform,filter] duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04] group-hover:grayscale-0"
                 style={{ objectPosition: p.pos }}
               />
             </div>

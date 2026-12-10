@@ -21,6 +21,7 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-jp: var(--font-noto-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
 html {
@@ -196,6 +197,59 @@ button:focus-visible {
   /* "Now booking" dot. */
   .pulse-dot {
     animation: vici-pulse 1.8s infinite;
+  }
+
+  /* "AI-based workflow": amber text with a band of light sweeping across it,
+     plus a pulsing spark. The sweep runs faster on hover. */
+  .ai-shimmer {
+    background: linear-gradient(
+        100deg,
+        var(--color-amber) 0%,
+        var(--color-amber) 42%,
+        #fff3df 50%,
+        var(--color-amber) 58%,
+        var(--color-amber) 100%
+      )
+      0 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ai-sweep 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+  .ai-highlight:hover .ai-shimmer {
+    animation-duration: 1.2s;
+  }
+  .ai-spark {
+    display: inline-block;
+    color: var(--color-amber);
+    animation: ai-spark 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes ai-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  60%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes ai-spark {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.6;
+  }
+  30% {
+    transform: scale(1.15) rotate(90deg);
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(255, 149, 5, 0.8);
+  }
+  60% {
+    transform: scale(0.8) rotate(180deg);
+    opacity: 0.6;
   }
 }
 
