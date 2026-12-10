@@ -17,7 +17,7 @@ export default function Home() {
     <div className="w-full overflow-clip bg-ink font-sans text-ink">
       <Header />
       <main>
-        {/* TEMPORARY: five hero layouts to compare. */}
+        {/* TEMPORARY: five hero layouts to compare (1–2 kept, 3–5 new). */}
         {[1, 2, 3, 4, 5].map((o) => (
           <Hero key={o} option={o} />
         ))}

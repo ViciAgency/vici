@@ -153,7 +153,7 @@ const tokyoTime = new Intl.DateTimeFormat("en-GB", {
 });
 
 // Current time in Tokyo, with a blinking colon. Filled in after hydration.
-export function TokyoClock() {
+export function TokyoClock({ className = "text-dim-3" }) {
   const [time, setTime] = useState(null);
   const [dim, setDim] = useState(false);
 
@@ -170,7 +170,7 @@ export function TokyoClock() {
 
   const [h, m] = time ?? ["--", "--"];
   return (
-    <span className="meta tabular-nums text-dim-3" suppressHydrationWarning>
+    <span className={`meta tabular-nums ${className}`} suppressHydrationWarning>
       Tokyo {h}
       <span className="transition-opacity duration-300" style={{ opacity: dim ? 0.2 : 1 }}>
         :

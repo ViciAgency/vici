@@ -194,6 +194,89 @@ button:focus-visible {
     transform: none;
   }
 
+  /* Weight headline: letters rise in one after another. */
+  .wt-in {
+    animation: wt-in 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  }
+
+  /* "(Scroll)" cue: a line that drips downwards. */
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-amber);
+    transform-origin: top;
+    animation: scroll-line 2.2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+
+  /* Heat: shown if WebGL isn't available; the canvas covers it otherwise. */
+  .heat-fallback {
+    background: radial-gradient(ellipse 90% 40% at 50% 100%, rgb(255 149 5 / 0.45), rgb(77 18 0 / 0.35) 45%, transparent 75%);
+  }
+
+  /* Full stop: buttons for the amber screen. */
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-ink-outline {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid rgb(10 10 10 / 0.35);
+  }
+  .btn-ink-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+    border-color: var(--color-ink);
+  }
+  .btn-ink,
+  .btn-ink-outline {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      transform 0.2s;
+  }
+  .btn-ink:active,
+  .btn-ink-outline:active {
+    transform: scale(0.97);
+  }
+
+  /* Grid: the 1px gaps between cells show this background, so the
+     hairlines glow amber around the cursor. */
+  .lit-grid {
+    --gx: 50%;
+    --gy: 50%;
+    background:
+      radial-gradient(
+        520px circle at var(--gx) var(--gy),
+        rgb(255 149 5 / var(--lit)),
+        transparent 70%
+      ),
+      var(--color-line-2);
+    transition: --lit 0.5s;
+  }
+  .lit-grid[data-lit] {
+    --lit: 1;
+  }
+  .grid-plus {
+    background:
+      linear-gradient(var(--color-dim-2), var(--color-dim-2)) center / 1px 100% no-repeat,
+      linear-gradient(var(--color-dim-2), var(--color-dim-2)) center / 100% 1px no-repeat;
+  }
+  /* Each cell's content rises in, one after another. */
+  .cell-in {
+    animation: cell-in 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  }
+  /* The bar for the line that's showing fills up while it shows. */
+  .rotator-fill {
+    animation: rotator-fill linear both;
+  }
+
   /* "Now booking" dot. */
   .pulse-dot {
     animation: vici-pulse 1.8s infinite;
@@ -250,6 +333,51 @@ button:focus-visible {
   60% {
     transform: scale(0.8) rotate(180deg);
     opacity: 0.6;
+  }
+}
+
+@keyframes wt-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) rotate(4deg);
+  }
+}
+
+/* Registered so it can be transitioned. */
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes rotator-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.01% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
   }
 }
 
