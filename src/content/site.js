@@ -183,7 +183,7 @@ export const faqs = [
   },
   {
     q: "Can we talk in Japanese?",
-    a: "From January 2027, yes. Until then we work in English.",
+    a: "In some cases, yes.",
   },
   {
     q: "Who owns the store?",
