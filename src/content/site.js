@@ -1,11 +1,6 @@
 // All copy, prices and contact details for the home page live here.
 // " " is a non-breaking space: it keeps the last two words of a line together.
 
-import dragon from "@/assets/img/dragon.jpg";
-import kushi from "@/assets/img/kushi.jpg";
-import ramen from "@/assets/img/ramen.jpg";
-import shimokita from "@/assets/img/shimokita.jpg";
-import yakitori from "@/assets/img/yakitori.jpg";
 import platform2 from "@/assets/img/platform2.jpg";
 import rain from "@/assets/img/rain.jpg";
 
@@ -22,15 +17,6 @@ export const tools = [
   { name: "Instagram", logo: "instagram" },
   { name: "Google Maps", logo: "googlemaps" },
   { name: "LINE", logo: "line" },
-];
-
-// Tokyo strip: width/height are the frame size in px; pos is object-position.
-export const tokyoPhotos = [
-  { src: yakitori, alt: "A plate of yakitori skewers on a wooden table", caption: "Yakitori", w: 332, h: 460, pos: "50% 70%" },
-  { src: shimokita, alt: "A neon bar sign on a street in Shimokitazawa at night", caption: "Night · Shimokitazawa", w: 312, h: 400, pos: "50% 55%" },
-  { src: ramen, alt: "A bowl of miso ramen at a counter", caption: "Miso ramen", w: 396, h: 460, pos: "50% 55%" },
-  { src: kushi, alt: "A wooden box of pork-wrapped vegetable skewers with handwritten labels", caption: "Yasai-maki skewers", w: 330, h: 440, pos: "50% 50%" },
-  { src: dragon, alt: "A metal dragon hanging from an izakaya ceiling", caption: "Izakaya ceiling", w: 366, h: 420, pos: "50% 45%" },
 ];
 
 // Pricing. Prices are placeholders carried over from the old packages (launch price + crossed-out "was").

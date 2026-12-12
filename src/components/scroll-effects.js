@@ -32,28 +32,51 @@ export function DrawPath(props) {
   return <path ref={ref} pathLength="1" {...props} />;
 }
 
-// Slides its row of children sideways as the parent section scrolls past.
-export function Drift({ children, className = "" }) {
-  const ref = useRef(null);
-  const x = useRef(0);
-  useFrameWhileVisible(
-    ref,
-    () => {
-      const row = ref.current;
-      const sec = row.parentElement;
-      const r = sec.getBoundingClientRect();
-      const p = (innerHeight - r.top) / (innerHeight + r.height);
-      const max = Math.max(0, row.scrollWidth - innerWidth + 40);
-      const target = -p * max * 0.9;
-      x.current += (target - x.current) * 0.08;
-      row.style.transform = `translate3d(${x.current}px,0,0)`;
-    },
-    { enabled: !prefersReducedMotion() },
-  );
+// The amber hand-drawn underline (as under "Hours, not days."). It draws
+// itself in when it scrolls into view.
+export function DrawnUnderline({ children }) {
   return (
-    <div ref={ref} className={`will-change-transform ${className}`}>
+    <span className="relative inline-block">
       {children}
-    </div>
+      <svg
+        viewBox="0 0 710 40"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="absolute -bottom-[0.12em] -left-[2%] h-[0.22em] w-[104%] overflow-visible"
+      >
+        <DrawPath
+          d="M6 26 C 110 12, 220 30, 330 20 S 560 10, 704 22"
+          fill="none"
+          stroke="#FF9505"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+// The amber hand-drawn circle (as around "free store check"). It draws itself
+// in when it scrolls into view.
+export function DrawnCircle({ children, className = "" }) {
+  return (
+    <span className={`relative inline-block ${className}`}>
+      {children}
+      <svg
+        viewBox="0 0 200 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="absolute -top-[9px] -left-[7px] h-[calc(100%+18px)] w-[calc(100%+18px)] overflow-visible"
+      >
+        <DrawPath
+          d="M150 8 C 90 0, 20 6, 8 28 C 0 48, 60 58, 120 54 C 180 50, 200 34, 188 18 C 178 6, 140 4, 112 8"
+          fill="none"
+          stroke="#FF9505"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
   );
 }
 

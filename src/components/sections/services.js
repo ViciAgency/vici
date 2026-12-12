@@ -1,4 +1,4 @@
-import { DrawPath } from "@/components/scroll-effects";
+import { DrawnCircle } from "@/components/scroll-effects";
 import { services } from "@/content/site";
 
 export default function Services() {
@@ -39,23 +39,7 @@ export default function Services() {
             <div className="border-t border-line-2 pt-6 text-[15px] text-soft">
               <a href="#contact" className="link-muted">
                 Not sure? Start with a{" "}
-                <span className="relative ml-0.5 inline-block text-white">
-                  free store check
-                  <svg
-                    viewBox="0 0 200 60"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="absolute -top-[9px] -left-[7px] h-[calc(100%+18px)] w-[calc(100%+18px)] overflow-visible"
-                  >
-                    <DrawPath
-                      d="M150 8 C 90 0, 20 6, 8 28 C 0 48, 60 58, 120 54 C 180 50, 200 34, 188 18 C 178 6, 140 4, 112 8"
-                      fill="none"
-                      stroke="#FF9505"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{" "}
+                <DrawnCircle className="ml-0.5 text-white">free store check</DrawnCircle>{" "}
                 <span className="arr text-white">→</span>
               </a>
             </div>
