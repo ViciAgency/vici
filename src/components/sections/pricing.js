@@ -1,5 +1,7 @@
+import Image from "next/image";
+import LitBorder from "@/components/lit-border";
 import Receipt from "@/components/receipt";
-import { launchOfferEnds, pricing } from "@/content/site";
+import { highlightedFeatures, launchOfferEnds, paymentMethods, pricing } from "@/content/site";
 
 const pad = (i) => String(i + 1).padStart(2, "0");
 
@@ -16,7 +18,7 @@ function PartHead({ title, note }) {
 
 function Price({ price, was, suffix, muted }) {
   return (
-    <div className="flex items-baseline gap-2.5">
+    <div className="flex flex-wrap items-baseline gap-x-2.5">
       <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">{price}</span>
       {suffix && <span className={`text-[15px] ${muted}`}>{suffix}</span>}
       {was && <s className={`text-[15px] ${muted}`}>{was}</s>}
@@ -24,25 +26,44 @@ function Price({ price, was, suffix, muted }) {
   );
 }
 
-function Check({ children, amber }) {
+// A checklist line. `mark` replaces the ✓. It sits in a fixed-width slot, so
+// the text lines up whichever mark a line has.
+function Check({ children, amber, mark = "✓", className = "" }) {
   return (
-    <li className="flex gap-2.5 py-[7px] text-[15px] leading-[1.4] text-soft">
-      <span className={amber ? "text-amber" : "text-white"}>✓</span>
+    <li className={`flex gap-2.5 py-[7px] text-[15px] leading-[1.4] text-soft ${className}`}>
+      <span className={`w-[1em] shrink-0 text-center ${amber ? "text-amber" : "text-white"}`}>{mark}</span>
       {children}
     </li>
   );
 }
 
+// One feature in a card's checklist. Highlighted ones have a ✦ instead of the
+// ✓, and the shimmer from "Our ✦AI-native workflow" (styles in globals.css).
+function Feature({ x, amber }) {
+  if (highlightedFeatures.includes(x)) {
+    return (
+      <Check
+        mark={
+          <span className="ai-spark" aria-hidden="true">
+            ✦
+          </span>
+        }
+        className="ai-highlight"
+      >
+        <span className="ai-shimmer">{x}</span>
+      </Check>
+    );
+  }
+  return <Check amber={amber}>{x}</Check>;
+}
+
+// A project, or the monthly care plan (`p.monthly`). The featured one sits in
+// a LitBorder, so its border glows around the cursor.
 function ProjectCard({ p, i }) {
   const f = p.featured;
   const muted = f ? "text-dim-4" : "text-dim-3";
-  return (
-    <div
-      className={`relative flex flex-col gap-6 border px-7 py-8 ${f ? "border-amber bg-ink-3" : "border-line bg-ink-2"}`}
-    >
-      {f && (
-        <span className="meta absolute -top-3 left-7 bg-amber px-[9px] py-1 text-ink">Recommended</span>
-      )}
+  const card = (
+    <div className={`flex flex-col gap-6 px-7 py-8 ${f ? "h-full bg-ink-3" : "border border-line bg-ink-2"}`}>
       <div className="flex items-baseline justify-between gap-4">
         <span className={`meta ${f ? "text-amber" : "text-dim-2"}`}>{pad(i)}</span>
         <span className={`meta ${muted}`}>{p.time}</span>
@@ -53,7 +74,7 @@ function ProjectCard({ p, i }) {
       </div>
       <div>
         <div className={`meta mb-1.5 ${muted}`}>{p.from ? "From" : "Fixed price"}</div>
-        <Price price={p.price} was={p.was} muted={muted} />
+        <Price price={p.price} suffix={p.monthly && "/mo"} was={p.was} muted={muted} />
       </div>
       <a
         href="#contact"
@@ -63,36 +84,22 @@ function ProjectCard({ p, i }) {
       </a>
       <ul className={`m-0 list-none border-t p-0 pt-[18px] ${f ? "border-line-2" : "border-line"}`}>
         {p.features.map((x) => (
-          <Check key={x} amber={f}>
-            {x}
-          </Check>
+          <Feature key={x} x={x} amber={f} />
         ))}
       </ul>
     </div>
   );
-}
-
-function MonthlyCard({ m }) {
+  if (!f) return card;
   return (
-    <div className="grid gap-6 border border-line bg-ink-2 px-7 py-8 sm:grid-cols-2">
-      <div className="flex flex-col gap-5">
-        <div>
-          <div className="text-2xl font-semibold tracking-[-0.03em]">{m.name}</div>
-          <p className="mt-2 mb-0 text-[15px] leading-normal text-dim-3">{m.for}</p>
-        </div>
-        <Price price={m.price} suffix="/mo" was={m.was} muted="text-dim-3" />
-      </div>
-      <ul className="m-0 list-none self-center p-0">
-        {m.features.map((x) => (
-          <Check key={x}>{x}</Check>
-        ))}
-      </ul>
-    </div>
+    <LitBorder className="relative">
+      <span className="meta absolute -top-[11px] left-[29px] bg-amber px-[9px] py-1 text-ink">Recommended</span>
+      {card}
+    </LitBorder>
   );
 }
 
 export default function Pricing() {
-  const { entry, projects, monthly, extras, notIncluded, noPromise } = pricing;
+  const { entry, projects, care, notIncluded, noPromise } = pricing;
   return (
     <section id="pricing" className="border-t border-line bg-ink text-white">
       <div className="wrap section-y">
@@ -112,7 +119,10 @@ export default function Pricing() {
         <div className="mb-20 flex flex-wrap items-center justify-between gap-8 border border-line bg-ink-2 px-7 py-8">
           <div className="max-w-[620px]">
             <div className="text-2xl font-semibold tracking-[-0.03em]">{entry.name}</div>
-            <p className="mt-2 mb-0 text-[15px] leading-normal text-dim-3">{entry.desc}</p>
+            <p className="mt-2 mb-0 text-[15px] leading-normal text-dim-3">
+              {entry.desc}
+              <span className="block">{entry.noStore}</span>
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-8">
             <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">Free</span>
@@ -125,35 +135,11 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* Projects */}
-        <PartHead title="Projects" note="Fixed price" />
-        <div className="mb-20 grid items-stretch gap-4 lg:grid-cols-3">
-          {projects.map((p, i) => (
+        {/* Projects, then monthly care as the last card */}
+        <PartHead title="Projects and care" note="Fixed price" />
+        <div className="mb-20 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {[...projects, care].map((p, i) => (
             <ProjectCard key={p.name} p={p} i={i} />
-          ))}
-        </div>
-
-        {/* Monthly */}
-        <PartHead title="Monthly" note="No minimum term" />
-        <div className="mb-20 grid gap-4 xl:grid-cols-2">
-          {monthly.map((m) => (
-            <MonthlyCard key={m.name} m={m} />
-          ))}
-        </div>
-
-        {/* Extras */}
-        <PartHead title="Extras" />
-        <div className="mb-20 border-b border-line">
-          {extras.map((x) => (
-            <div key={x.name} className="flex items-baseline justify-between gap-6 border-t border-line py-5">
-              <span>
-                <span className="text-base font-semibold">{x.name}</span>
-                <span className="mt-1 block max-w-[560px] text-sm text-dim-3">{x.desc}</span>
-              </span>
-              <span className="text-base whitespace-nowrap">
-                {x.price} {x.was && <s className="text-[13px] text-dim-2">{x.was}</s>}
-              </span>
-            </div>
           ))}
         </div>
 
@@ -161,10 +147,28 @@ export default function Pricing() {
         <PartHead title="Your quote" note="Example" />
         <div className="grid items-start gap-12 md:grid-cols-2">
           <div className="flex flex-col gap-14 md:pt-10">
-            <p className="m-0 max-w-[460px] text-[length:clamp(20px,1.8vw,26px)] leading-[1.3] tracking-[-0.02em] text-soft">
-              Before any work starts, you get a quote like this one. The total includes tax, and
-              it&apos;s the number you&apos;ll&nbsp;pay.
-            </p>
+            <div>
+              <p className="m-0 max-w-[460px] text-[length:clamp(20px,1.8vw,26px)] leading-[1.3] tracking-[-0.02em] text-soft">
+                You&apos;ll receive a detailed quote before the work starts. We charge 50% upfront
+                and 50% <span className="whitespace-nowrap">after go-live.</span>
+              </p>
+              <ul
+                aria-label="Payment methods"
+                className="m-0 mt-7 flex list-none flex-wrap items-center gap-2 p-0"
+              >
+                {paymentMethods.map((m) => (
+                  <li key={m.logo} className="flex">
+                    <Image
+                      src={`/logos/payments/${m.logo}.svg`}
+                      alt={m.name}
+                      width={38}
+                      height={24}
+                      unoptimized
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div>
               <PartHead title="What we don't promise" />
               <p className="m-0 max-w-[460px] text-[15px] leading-normal text-soft">{noPromise}</p>

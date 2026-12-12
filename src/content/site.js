@@ -19,11 +19,20 @@ export const tools = [
   { name: "LINE", logo: "line" },
 ];
 
+// Pricing card features shown with a ✦ instead of the ✓, and the shimmer from
+// "Our ✦AI-native workflow".
+const aiSearch = "Optimized for AI search (ChatGPT, Gemini, etc.)";
+const geoCheck = "GEO check (is your store agent-friendly?)";
+const monthlyGeoCheck = "Monthly GEO check";
+export const highlightedFeatures = [aiSearch, geoCheck, monthlyGeoCheck];
+
 // Pricing. Prices are placeholders carried over from the old packages (launch price + crossed-out "was").
 export const pricing = {
   entry: {
     name: "Free store check",
-    desc: "Send us your store link and we'll send back the five things we'd fix first. No store yet? We'll talk through what yours should sell.",
+    desc: "Send us your store link and we'll send back the five things we'd fix first.",
+    // Shown on its own line under desc.
+    noStore: "No store yet? Tell us about your business and we'll help you get started.",
     cta: "Send us your store",
   },
   projects: [
@@ -36,6 +45,7 @@ export const pricing = {
       was: "¥400,000",
       featured: true,
       features: [
+        aiSearch,
         "Theme set up and styled to your brand",
         "Up to 30 products added",
         "Payments and shipping set up",
@@ -52,6 +62,7 @@ export const pricing = {
       price: "¥750,000",
       was: "¥1,000,000",
       features: [
+        aiSearch,
         "Design made from scratch",
         "Custom sections and features",
         "Built around your brief",
@@ -66,6 +77,7 @@ export const pricing = {
       price: "¥60,000",
       was: "¥80,000",
       features: [
+        geoCheck,
         "Speed and phone check",
         "Google and SEO basics",
         "Checkout and payments tested",
@@ -75,40 +87,44 @@ export const pricing = {
       ],
     },
   ],
-  monthly: [
-    {
-      name: "Care",
-      for: "Your store works and you want it to stay that way.",
-      price: "¥15,000",
-      was: "¥20,000",
-      features: ["Theme and app updates checked", "Up to 1 hour of fixes a month", "Help when something breaks"],
-    },
-    {
-      name: "Care + changes",
-      for: "You change things often, like products, prices or seasonal items.",
-      price: "¥45,000",
-      was: "¥60,000",
-      features: ["Everything in Care", "Up to 4 hours of changes a month", "New products and pages added for you"],
-    },
-  ],
-  extras: [
-    {
-      name: "Small jobs",
-      desc: "A new page, a fix, or cleaning up what the audit found. Quoted before we start.",
-      price: "from ¥22,500",
-      was: "¥30,000",
-    },
-  ],
+  // Shown as the last card in the row with the projects.
+  care: {
+    name: "Monthly care",
+    for: "You change things often, like products, prices or seasonal items.",
+    time: "No minimum term",
+    monthly: true,
+    price: "¥45,000",
+    was: "¥60,000",
+    features: [
+      monthlyGeoCheck,
+      "Theme and app updates checked",
+      "Up to 4 hours of changes a month",
+      "New products and pages added for you",
+      "Help when something breaks",
+    ],
+  },
   notIncluded: [
     "Your Shopify plan, paid to Shopify each month",
     "Paid apps or premium themes, if you choose any",
     "Product photography",
   ],
   noPromise:
-    "We can't promise a number of sales or a spot on Google. We promise the work in your quote, at the price in your quote.",
+    "We make it easy for AI agents to find your products, but we can't promise a number of sales, and we don't control where your store shows up in AI search.",
 };
 
 export const launchOfferEnds = "10 January 2027";
+
+// Ways to pay a Square invoice, shown under the line about the quote. Logos
+// are 38×24 badges in public/logos/payments, from Shopify's payment_icons
+// (MIT licence).
+export const paymentMethods = [
+  { name: "Visa", logo: "visa" },
+  { name: "Mastercard", logo: "mastercard" },
+  { name: "American Express", logo: "americanexpress" },
+  { name: "JCB", logo: "jcb" },
+  { name: "Apple Pay", logo: "applepay" },
+  { name: "Google Pay", logo: "googlepay" },
+];
 
 export const stats = [
   { value: "Same day", label: "for small changes" },
@@ -126,6 +142,11 @@ export const services = [
     quote: "“We get likes on Instagram, but no orders.”",
     name: "Instagram selling",
     desc: "We connect your store to Instagram, so people can tap a product in your post and buy it.",
+  },
+  {
+    quote: "“Does ChatGPT even know we exist?”",
+    name: "AI search (GEO)",
+    desc: "We make your products easy for ChatGPT and Gemini to read, and check where your store shows up.",
   },
   {
     quote: "“We have a store, but it needs some work.”",
@@ -147,10 +168,10 @@ export const services = [
 // "How it works": a same-day update told as a chat. `from` is "them" (the
 // owner) or "us".
 export const conversation = [
-  { from: "them", time: "10:02", text: "Hi! Can you add our new winter dish? Photo attached, ¥1,400." },
+  { from: "them", time: "10:02", text: "Hi! Can you add our new winter cookie box? Photo attached, ¥2,400." },
   { from: "us", time: "10:05", text: "Sure. We'll send you a preview before lunch." },
   { from: "us", time: "12:10", text: "Here's the preview. Take a look when you have a minute." },
-  { from: "them", time: "13:40", text: "Looks good! Can you call it Winter Curry instead?" },
+  { from: "them", time: "13:40", text: "Looks good! Can you call it Snow Cookie Box instead?" },
   { from: "us", time: "13:52", text: "Done. It's live on your store now." },
 ];
 
@@ -158,6 +179,10 @@ export const faqs = [
   {
     q: "Do I need to know anything technical?",
     a: "No. You tell us what you want in a message, and we do the rest.",
+  },
+  {
+    q: "What's GEO?",
+    a: "It stands for generative engine optimization. We set up your store so AI tools like ChatGPT and Gemini can read your products and understand what you sell.",
   },
   {
     q: "Someone else built our store. Can you still work on it?",
@@ -208,7 +233,6 @@ export const contact = {
   email: "contact@viciagency.jp",
   phone: "+81 90 7910 0051",
   whatsapp: "https://wa.me/819079100051",
-  line: "[LINE ID]",
-  booking: "Now booking projects for January 2027",
+  booking: "Now booking new projects",
   domain: "viciagency.jp",
 };

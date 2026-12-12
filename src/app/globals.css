@@ -209,6 +209,28 @@ button:focus-visible {
     color: var(--color-amber);
     animation: ai-spark 3.6s ease-in-out infinite;
   }
+
+  /* LitBorder (the Recommended pricing card): the 1px padding shows this
+     background, so the border glows amber around the cursor over a dimmer
+     amber. */
+  .lit-border {
+    --gx: 50%;
+    --gy: 50%;
+    background:
+      radial-gradient(520px circle at var(--gx) var(--gy), rgb(255 149 5 / var(--lit)), transparent 70%),
+      rgb(255 149 5 / 0.4);
+    transition: --lit 0.5s;
+  }
+  .lit-border[data-lit] {
+    --lit: 1;
+  }
+}
+
+/* Registered so .lit-border can fade its glow in and out. */
+@property --lit {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 @keyframes ai-sweep {

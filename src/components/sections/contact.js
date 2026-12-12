@@ -12,8 +12,8 @@ export default function Contact() {
               Let&apos;s&nbsp;talk.
             </h2>
             <p className="mt-0 mb-8 max-w-[420px] text-lg leading-normal text-soft">
-              Tell us about your business, or send us your website for a free audit. We&apos;ll get
-              back to you with ideas and an honest&nbsp;price.
+              Tell us about your business, or send us your store link for a free store check.
+              We&apos;ll get back to you with ideas and an honest&nbsp;price.
             </p>
             <div className="mb-7 inline-flex items-center gap-2.5 border border-line-2 px-3.5 py-2 text-sm text-soft">
               <span className="pulse-dot h-2 w-2 rounded-full bg-amber" />
@@ -36,10 +36,6 @@ export default function Contact() {
                 <a className="link-underline border-b border-dim-1" href={contact.whatsapp}>
                   Message us
                 </a>
-              </span>
-              <span>
-                <span className="meta mr-3 text-dim-2">LINE</span>
-                {contact.line}
               </span>
             </div>
           </div>

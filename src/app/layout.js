@@ -28,8 +28,7 @@ const notoSansJp = Noto_Sans_JP({
 
 export const metadata = {
   title: "Vici — Shopify agency in Tokyo",
-  description:
-    "We build and manage Shopify stores for restaurants and food businesses in Tokyo.",
+  description: "We build agent-optimized Shopify stores for food businesses in Tokyo.",
 };
 
 export default function RootLayout({ children }) {

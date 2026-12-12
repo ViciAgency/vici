@@ -12,7 +12,7 @@ export default function Services() {
               Most stores we see have one of these&nbsp;problems.
             </p>
             <p className="meta mt-8 mb-0 leading-[1.8] text-dim-2">
-              New Shopify builds · Instagram selling
+              New Shopify builds · Instagram selling · AI&nbsp;search
               <br />
               Fixes &amp; updates · Audits · Monthly&nbsp;care
             </p>
