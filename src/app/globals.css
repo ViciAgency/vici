@@ -63,8 +63,14 @@ button:focus-visible {
 }
 
 @layer components {
-  /* Side padding shared by every section. */
+  /* Side padding shared by every section. Past 1920px wide the content stops
+     growing and stays centred, while section backgrounds and borders still
+     run edge to edge. width: 100% keeps it full width inside flex columns
+     (the hero), where auto margins would otherwise shrink it. */
   .wrap {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
     padding-inline: clamp(20px, 3vw, 48px);
   }
   .section-y {

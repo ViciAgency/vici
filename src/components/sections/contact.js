@@ -29,7 +29,12 @@ export default function Contact() {
             <div className="mt-8 flex flex-col gap-2.5 text-base text-soft">
               <span>
                 <span className="meta mr-3 text-dim-2">Phone (EN)</span>
-                {contact.phone}
+                <a
+                  className="link-underline border-b border-dim-1"
+                  href={`tel:${contact.phone.replaceAll(" ", "")}`}
+                >
+                  {contact.phone}
+                </a>
               </span>
               <span>
                 <span className="meta mr-3 text-dim-2">WhatsApp</span>

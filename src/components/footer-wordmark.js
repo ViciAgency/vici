@@ -136,7 +136,9 @@ export default function FooterWordmark() {
     <div
       ref={boxRef}
       aria-hidden="true"
-      className="relative -mb-[3vw] text-center font-display text-[31vw] leading-[0.74] font-bold tracking-[0.01em] text-transparent"
+      // Sized to the screen up to 1920px wide, like .wrap, then it stays at
+      // that size, centred.
+      className="relative mx-auto -mb-[min(3vw,57.6px)] max-w-[1920px] text-center font-display text-[length:min(31vw,595.2px)] leading-[0.74] font-bold tracking-[0.01em] text-transparent"
       style={{
         backgroundImage: "radial-gradient(circle, #FFFFFF 2px, transparent 2.6px)",
         backgroundSize: "9px 9px",

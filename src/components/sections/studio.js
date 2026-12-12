@@ -3,10 +3,13 @@ import { Fragment } from "react";
 import { HangingPhotos } from "@/components/scroll-effects";
 import { hangingPhotos, team } from "@/content/site";
 
-// [maxTranslateY, startRotate, endRotate] for each hanging photo.
+// [maxTranslateY, startRotate, endRotate] for each hanging photo. The second
+// photo sits at the top of the box and rises by up to maxTranslateY, so it has
+// to stay under the box's top margin (56px at its smallest), or it covers the
+// end of the text above.
 const HANG = [
   [-90, -3, -1.5],
-  [120, 2, 3.5],
+  [40, 2, 3.5],
 ];
 const HANG_POS = ["left-[10%] top-[16%] w-[30%] z-[1]", "left-[47%] top-0 w-[34%] z-[2]"];
 
