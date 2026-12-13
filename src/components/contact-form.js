@@ -150,7 +150,7 @@ export default function ContactForm() {
           aria-live="polite"
           className={`m-0 max-w-[460px] text-[15px] leading-normal ${state ? "mt-4" : ""} ${state?.status === "error" ? "text-amber" : "text-white"}`}
         >
-          {state?.status === "sent" && <>Thanks, your message was sent. We&apos;ll get back to you&nbsp;soon.</>}
+          {state?.status === "sent" && <>Thanks, your message was sent. We&apos;ve emailed you a&nbsp;confirmation.</>}
           {state?.status === "error" && errors[state.error]}
         </p>
       </div>

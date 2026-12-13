@@ -8,8 +8,8 @@ import { maxLengths, replyOptions } from "@/lib/contact";
 // settings are environment variables, listed in .env.example.
 //
 // Anyone can post to a Server Action, not only our form, so this checks every
-// field again. The visitor's address only goes in Reply-To: the form can't be
-// used to send email to anyone but us.
+// field again. The visitor's address gets only a fixed confirmation (see the
+// end), so the form can't be used to send anyone else our visitors' text.
 export async function sendContactMessage(prevState, formData) {
   // Browsers send textarea line breaks as \r\n. Count them as one character,
   // like the textarea's maxLength does.
@@ -41,12 +41,15 @@ export async function sendContactMessage(prevState, formData) {
     return fail("send");
   }
 
+  const resend = new Resend(apiKey);
+  const from = process.env.CONTACT_FROM || "Vici website <website@mail.viciagency.jp>";
+  const inbox = process.env.CONTACT_TO || contact.email;
   // Name and business go in the subject, which has to be one line.
   const oneLine = (s) => s.replace(/\s+/g, " ");
   try {
-    const { error } = await new Resend(apiKey).emails.send({
-      from: process.env.CONTACT_FROM || "Vici website <website@mail.viciagency.jp>",
-      to: process.env.CONTACT_TO || contact.email,
+    const { error } = await resend.emails.send({
+      from,
+      to: inbox,
       replyTo: fields.email,
       subject: `New message from ${oneLine(fields.name)} (${oneLine(fields.business)})`,
       text: [
@@ -69,6 +72,32 @@ export async function sendContactMessage(prevState, formData) {
   } catch (err) {
     console.error("Contact form: the call to Resend failed.", err);
     return fail("send");
+  }
+
+  // A confirmation for the visitor. It goes to an address anyone can type in,
+  // so it never includes anything they typed: otherwise the form could be used
+  // to send someone else an email with a spammer's text in it. Their message
+  // has already reached us, so if this one fails, the form still says "sent".
+  try {
+    const { error } = await resend.emails.send({
+      from,
+      to: fields.email,
+      replyTo: inbox,
+      subject: "We got your message",
+      text: [
+        "Hi,",
+        "",
+        "Thanks for getting in touch with Vici. We got your message and will get back to you soon.",
+        "",
+        "If you want to add anything, just reply to this email.",
+        "",
+        "Vici",
+        `https://www.${contact.domain}`,
+      ].join("\n"),
+    });
+    if (error) console.error(`Contact form: the confirmation wasn't sent (${error.name}: ${error.message})`);
+  } catch (err) {
+    console.error("Contact form: the call to Resend for the confirmation failed.", err);
   }
   return { status: "sent" };
 }
