@@ -9,12 +9,14 @@ import Services from "@/components/sections/services";
 import { About, SmallOnPurpose } from "@/components/sections/studio";
 import Tokyo from "@/components/sections/tokyo";
 import Tools from "@/components/sections/tools";
+import StructuredData from "@/components/structured-data";
 
 export default function Home() {
   return (
     // overflow: clip (not hidden) stops the sideways-moving strips from causing
     // horizontal scroll, without breaking position: sticky inside the page.
     <div className="w-full overflow-clip bg-ink font-sans text-ink">
+      <StructuredData />
       <Header />
       <main>
         <Hero />
