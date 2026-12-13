@@ -9,7 +9,7 @@ const id = (name) => `${url}#${name}`;
 
 // The copy uses non-breaking spaces to keep words together on screen; machines
 // don't need them.
-const plain = (text) => text.replaceAll(" ", " ");
+const plain = (text) => text.replaceAll("\u00a0", " ");
 
 // "¥300,000" → 300000
 const yen = (price) => Number(price.replace(/[^\d]/g, ""));
