@@ -1,4 +1,18 @@
-// Served as /sitemap.xml. The site is one page for now; add new pages here.
-export default function sitemap() {
-  return [{ url: "https://www.viciagency.jp/", lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+import { getPosts } from "@/sanity/data";
+
+const site = "https://www.viciagency.jp";
+
+// Served as /sitemap.xml: the home page, the Insights list and every article.
+export default async function sitemap() {
+  const posts = await getPosts();
+  return [
+    { url: `${site}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${site}/insights`, changeFrequency: "weekly", priority: 0.8 },
+    ...posts.map((post) => ({
+      url: `${site}/insights/${post.slug}`,
+      lastModified: post._updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })),
+  ];
 }

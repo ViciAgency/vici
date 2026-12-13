@@ -1,4 +1,5 @@
 import ContactForm from "@/components/contact-form";
+import FooterBar from "@/components/footer-bar";
 import FooterWordmark from "@/components/footer-wordmark";
 import { contact } from "@/content/site";
 
@@ -47,13 +48,7 @@ export default function Contact() {
           <ContactForm />
         </div>
 
-        <div className="mt-[clamp(80px,9vw,140px)] flex flex-wrap justify-between gap-4 border-t border-line-2 py-5">
-          <span className="meta text-dim-4">© 2026 Vici — Tokyo</span>
-          <div className="flex gap-5 text-sm text-soft">
-            <span>{contact.domain}</span>
-            <span>EN · 日本語 soon</span>
-          </div>
-        </div>
+        <FooterBar className="mt-[clamp(80px,9vw,140px)]" />
       </div>
       <FooterWordmark />
     </section>

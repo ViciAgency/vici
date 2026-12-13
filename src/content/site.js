@@ -4,11 +4,13 @@
 import platform2 from "@/assets/img/platform2.jpg";
 import rain from "@/assets/img/rain.jpg";
 
+// Links start with "/" so they also work from the Insights pages.
 export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "About", href: "#studio" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "About", href: "/#studio" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 // logo is the file name in public/logos.
@@ -16,7 +18,8 @@ export const tools = [
   { name: "Shopify", logo: "shopify" },
   { name: "Instagram", logo: "instagram" },
   { name: "Google Maps", logo: "googlemaps" },
-  { name: "LINE", logo: "line" },
+  { name: "ChatGPT", logo: "chatgpt" },
+  { name: "Gemini", logo: "gemini" },
 ];
 
 // Pricing card features shown with a ✦ instead of the ✓, and the shimmer from
@@ -233,6 +236,7 @@ export const contact = {
   email: "contact@viciagency.jp",
   phone: "+81 90 7910 0051",
   whatsapp: "https://wa.me/819079100051",
+  linkedin: "https://www.linkedin.com/company/vici-agency/",
   booking: "Now booking new projects",
   domain: "viciagency.jp",
 };

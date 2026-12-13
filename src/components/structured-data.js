@@ -44,6 +44,8 @@ const data = {
       description: "We build agent-optimized Shopify stores for food businesses in Tokyo.",
       email: contact.email,
       telephone: contact.phone,
+      // Our profiles elsewhere, so search engines know they belong to this business.
+      sameAs: [contact.linkedin],
       address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
       areaServed: { "@type": "City", name: "Tokyo" },
       knowsAbout: ["Shopify", "Generative engine optimization (GEO)", "AI search", "Instagram shopping"],

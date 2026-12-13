@@ -56,6 +56,7 @@ const text = [
   `- Email: ${contact.email}`,
   `- Phone: ${contact.phone}`,
   `- WhatsApp: ${contact.whatsapp}`,
+  `- LinkedIn: ${contact.linkedin}`,
   `- Contact form: ${url}#contact`,
   "",
 ].join("\n");
