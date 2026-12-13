@@ -33,24 +33,26 @@ export function DrawPath(props) {
 }
 
 // The amber hand-drawn underline (as under "Hours, not days."). It draws
-// itself in when it scrolls into view.
-export function DrawnUnderline({ children }) {
+// itself in when it scrolls into view. The curve is stretched to the text's
+// width, so a single short word ("old") gets its own, shorter curve: the long
+// one, squeezed that much, would come out too thin.
+const UNDERLINES = {
+  long: { viewBox: "0 0 710 40", d: "M6 26 C 110 12, 220 30, 330 20 S 560 10, 704 22" },
+  short: { viewBox: "0 0 120 40", d: "M5 25 C 28 15, 52 29, 74 21 S 104 16, 115 22" },
+};
+
+export function DrawnUnderline({ children, short = false }) {
+  const line = UNDERLINES[short ? "short" : "long"];
   return (
     <span className="relative inline-block">
       {children}
       <svg
-        viewBox="0 0 710 40"
+        viewBox={line.viewBox}
         preserveAspectRatio="none"
         aria-hidden="true"
         className="absolute -bottom-[0.12em] -left-[2%] h-[0.22em] w-[104%] overflow-visible"
       >
-        <DrawPath
-          d="M6 26 C 110 12, 220 30, 330 20 S 560 10, 704 22"
-          fill="none"
-          stroke="#FF9505"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
+        <DrawPath d={line.d} fill="none" stroke="#FF9505" strokeWidth="7" strokeLinecap="round" />
       </svg>
     </span>
   );

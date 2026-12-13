@@ -3,14 +3,18 @@ import { Image } from "next-sanity/image";
 import { getPosts } from "@/sanity/data";
 import { formatDate } from "@/sanity/format";
 
+// For Google and link previews only; the page itself says less, on purpose.
 const description =
-  "Notes on selling food online in Tokyo: Shopify, Instagram and getting found by AI assistants like ChatGPT and Gemini.";
+  "What Vici, a Shopify agency in Tokyo, learns about how people find and buy from food shops, from Instagram to ChatGPT.";
 
 export const metadata = {
   title: "Insights — Vici",
   description,
   alternates: { canonical: "/insights" },
-  openGraph: { title: "Insights — Vici", description, url: "/insights" },
+  // Setting openGraph here replaces the site-wide one, image included, so the
+  // shared preview image (src/app/opengraph-image.png) is named again.
+  openGraph: { title: "Insights — Vici", description, url: "/insights", images: ["/opengraph-image.png"] },
+  twitter: { title: "Insights — Vici", description, images: ["/opengraph-image.png"] },
 };
 
 export default async function InsightsPage() {
@@ -19,13 +23,18 @@ export default async function InsightsPage() {
   return (
     <div className="wrap pt-[clamp(48px,6vw,96px)]">
       <p className="meta mb-6">Insights</p>
-      <h1 className="h2 max-w-[16ch]">Selling food online in&nbsp;Tokyo.</h1>
-      <p className="mt-6 mb-0 max-w-[560px] text-lg leading-normal text-soft">{description}</p>
+      <h1 className="h2">
+        Shopping keeps&nbsp;changing.
+        <br />
+        So do&nbsp;we.
+      </h1>
+      <p className="mt-6 mb-0 max-w-[560px] text-lg leading-normal text-soft">
+        Want to know what we know? Keep&nbsp;reading.
+      </p>
 
       {posts.length === 0 ? (
         <p className="mt-16 mb-0 border-t border-line pt-8 text-soft">
-          The first articles are on the way. In the meantime, send us your store for a free
-          store&nbsp;check.
+          Nothing here yet. We&apos;re&nbsp;writing.
         </p>
       ) : (
         <ul className="mt-16 mb-0 grid list-none gap-x-8 gap-y-14 p-0 md:grid-cols-2 xl:grid-cols-3">

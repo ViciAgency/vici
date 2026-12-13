@@ -20,6 +20,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
+  // A cover image makes the link preview; without one, the site's shared
+  // preview image (src/app/opengraph-image.png) does.
+  const image = post.mainImage?.asset?.url
+    ? { url: `${post.mainImage.asset.url}?w=1200&h=630&fit=crop`, width: 1200, height: 630, alt: post.mainImage.alt }
+    : "/opengraph-image.png";
   return {
     title: `${post.title} — Vici`,
     description: post.excerpt,
@@ -32,10 +37,10 @@ export async function generateMetadata({ params }) {
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
       authors: [post.author],
-      ...(post.mainImage?.asset?.url && {
-        images: [{ url: `${post.mainImage.asset.url}?w=1200&h=630&fit=crop`, width: 1200, height: 630, alt: post.mainImage.alt }],
-      }),
+      images: [image],
     },
+    // Without this, X previews would show the home page's title and text.
+    twitter: { title: post.title, description: post.excerpt, images: [image] },
   };
 }
 
