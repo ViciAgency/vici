@@ -26,9 +26,27 @@ const notoSansJp = Noto_Sans_JP({
   preload: false,
 });
 
+const title = "Vici — Shopify agency in Tokyo";
+const description = "We build agent-optimized Shopify stores for food businesses in Tokyo.";
+
+// metadataBase turns the relative URLs below into full ones. The canonical
+// URL tells search engines that www.viciagency.jp is the main address. The
+// preview image is src/app/opengraph-image.png (a shot of the hero, 1200×630);
+// Next adds its tags on its own.
 export const metadata = {
-  title: "Vici — Shopify agency in Tokyo",
-  description: "We build agent-optimized Shopify stores for food businesses in Tokyo.",
+  metadataBase: new URL("https://www.viciagency.jp"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Vici",
+    title,
+    description,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }) {
