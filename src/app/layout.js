@@ -1,5 +1,6 @@
-import { GoogleTagManager } from "@next/third-parties/google";
 import { Geist, Geist_Mono, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
+import { Suspense } from "react";
+import Analytics from "@/components/analytics";
 import "./globals.css";
 
 const geist = Geist({
@@ -50,18 +51,17 @@ export const metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-// Google Tag Manager container, set up from Google Analytics. Google
-// Analytics itself is configured inside the container, not here. The script
-// loads after the page is interactive, so it doesn't slow down the first paint.
-const gtmId = "GTM-TMCNP2RL";
-
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${notoSansJp.variable}`}
     >
-      <GoogleTagManager gtmId={gtmId} />
+      {/* Suspense: on the Studio, which is rendered per request, the page
+          address is only known then. */}
+      <Suspense fallback={null}>
+        <Analytics />
+      </Suspense>
       <body>{children}</body>
     </html>
   );
