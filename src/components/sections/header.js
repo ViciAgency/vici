@@ -1,11 +1,13 @@
 import Link from "next/link";
+import MobileMenu from "@/components/mobile-menu";
 import { nav } from "@/content/site";
 
-// Shared by the home page and the Insights pages. Link keeps moves between
+// Shared by the home page, the Insights pages and the privacy policy. Below
+// tablet width the nav moves into a Menu button (mobile-menu.js). Link keeps moves between
 // them in-app; links to a section of the home page scroll to it.
 export default function Header() {
   return (
-    <header className="wrap relative z-[2] grid grid-cols-[1fr_auto_1fr] items-center gap-4 bg-ink py-[22px] text-white">
+    <header className="wrap relative z-[2] flex items-center justify-between gap-4 bg-ink py-[22px] text-white md:grid md:grid-cols-[1fr_auto_1fr]">
       <Link href="/" className="font-display text-xl font-bold tracking-[0.08em]">
         VICI
       </Link>
@@ -16,12 +18,15 @@ export default function Header() {
           </Link>
         ))}
       </nav>
-      <Link
-        href="/#contact"
-        className="btn-primary col-start-3 inline-flex min-h-11 items-center gap-2.5 justify-self-end rounded-full px-5 text-[15px] font-medium"
-      >
-        Let&apos;s talk
-      </Link>
+      <div className="col-start-3 flex items-center gap-2 justify-self-end">
+        <Link
+          href="/#contact"
+          className="btn-primary inline-flex min-h-11 items-center gap-2.5 rounded-full px-5 text-[15px] font-medium whitespace-nowrap"
+        >
+          Let&apos;s talk
+        </Link>
+        <MobileMenu />
+      </div>
     </header>
   );
 }
