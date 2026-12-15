@@ -11,7 +11,11 @@ const HANG = [
   [-90, -3, -1.5],
   [40, 2, 3.5],
 ];
-const HANG_POS = ["left-[10%] top-[16%] w-[30%] z-[1]", "left-[47%] top-0 w-[34%] z-[2]"];
+// Phones get bigger photos side by side; from tablets up they spread out.
+const HANG_POS = [
+  "left-0 top-[20%] w-[46%] md:left-[10%] md:top-[16%] md:w-[30%] z-[1]",
+  "left-[48%] top-0 w-[50%] md:left-[47%] md:w-[34%] z-[2]",
+];
 
 export function SmallOnPurpose() {
   return (
@@ -35,7 +39,7 @@ export function SmallOnPurpose() {
                 src={p.src}
                 alt={p.alt}
                 placeholder="blur"
-                sizes="(min-width: 1024px) 34vw, 40vw"
+                sizes="(min-width: 1024px) 34vw, (min-width: 768px) 40vw, 50vw"
                 className="block h-auto w-full border border-line"
               />
             </figure>

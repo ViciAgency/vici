@@ -101,8 +101,10 @@ export function HangingPhotos({ children, layout }) {
     },
     { enabled: !prefersReducedMotion() },
   );
+  // On phones the box follows the screen width, so it stays just tall enough
+  // for the two photos as they move.
   return (
-    <div ref={ref} className="relative mt-[clamp(56px,6vw,96px)] h-[clamp(560px,62vw,940px)]">
+    <div ref={ref} className="relative mt-[clamp(56px,6vw,96px)] h-[110vw] md:h-[clamp(560px,62vw,940px)]">
       {children}
     </div>
   );
