@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { contact } from "@/content/site";
 
 // The thin row above the big VICI wordmark, on every page.
@@ -9,6 +10,9 @@ export default function FooterBar({ className = "" }) {
         <a className="link-underline" href={contact.linkedin}>
           LinkedIn
         </a>
+        <Link className="link-underline" href="/privacy">
+          Privacy
+        </Link>
         <span>{contact.domain}</span>
         <span>EN · 日本語 soon</span>
       </div>

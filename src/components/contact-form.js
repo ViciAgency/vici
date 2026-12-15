@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { sendContactMessage } from "@/app/actions";
 import { contact } from "@/content/site";
@@ -152,6 +153,15 @@ export default function ContactForm() {
         >
           {state?.status === "sent" && <>Thanks, your message was sent. We&apos;ve emailed you a&nbsp;confirmation.</>}
           {state?.status === "error" && errors[state.error]}
+        </p>
+        {/* Japan's privacy law asks us to say why we collect details before
+            people send them. */}
+        <p className="m-0 mt-5 max-w-[460px] text-sm leading-normal text-dim-4">
+          We only use your details to reply to you. See our{" "}
+          <Link href="/privacy" className="link-underline border-b border-dim-1 text-soft">
+            privacy&nbsp;policy
+          </Link>
+          .
         </p>
       </div>
     </form>

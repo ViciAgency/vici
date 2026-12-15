@@ -8,6 +8,7 @@ export default async function sitemap() {
   return [
     { url: `${site}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${site}/insights`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${site}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     ...posts.map((post) => ({
       url: `${site}/insights/${post.slug}`,
       lastModified: post._updatedAt,
