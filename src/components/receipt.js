@@ -36,8 +36,8 @@ function Row({ label, value, strong }) {
   );
 }
 
-function Small({ children }) {
-  return <div className="pl-3 text-black/60">· {children}</div>;
+function Small({ children, className = "" }) {
+  return <div className={`pl-3 text-black/60 ${className}`}>· {children}</div>;
 }
 
 function Label({ children }) {
@@ -113,8 +113,11 @@ export default function Receipt({ project, notIncluded }) {
             <Rule />
 
             <Row label={project.name} value={yen(listPrice)} />
+            {/* Phones skip the feature list: the card above already shows it. */}
             {project.features.map((f) => (
-              <Small key={f}>{f}</Small>
+              <Small key={f} className="hidden md:block">
+                {f}
+              </Small>
             ))}
             {discount > 0 && (
               <div className="mt-2">
@@ -144,19 +147,21 @@ export default function Receipt({ project, notIncluded }) {
             <Rule />
 
             <div className="text-center font-bold">This price won&apos;t change.</div>
-            <div className="mt-5 flex h-11 justify-center gap-[2px]" aria-hidden="true">
+            {/* Decoration only, so phones skip it to keep the receipt short. */}
+            <div className="mt-5 hidden h-11 justify-center gap-[2px] md:flex" aria-hidden="true">
               {BARS.map((w, i) => (
                 <span key={i} className="h-full bg-ink" style={{ width: w }} />
               ))}
             </div>
-            <div className="mt-1.5 text-center text-[10px] tracking-[0.3em] text-black/50">
+            <div className="mt-1.5 hidden text-center text-[10px] tracking-[0.3em] text-black/50 md:block">
               0001 · THANK YOU
             </div>
 
-            {/* "Example" stamp, lands once the paper has printed. */}
+            {/* "Example" stamp, lands once the paper has printed. It sits in the
+                empty corner by the header, clear of the prices. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[40%] right-5 border-2 border-amber px-3 py-1 font-mono text-sm font-bold tracking-[0.25em] text-amber uppercase mix-blend-multiply"
+              className="pointer-events-none absolute top-3 right-2 border-2 border-amber px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.2em] text-amber uppercase mix-blend-multiply md:right-4 md:px-3 md:py-1 md:text-sm md:tracking-[0.25em]"
               style={{
                 opacity: printed ? 0.9 : 0,
                 transform: `rotate(-14deg) scale(${printed ? 1 : 1.8})`,

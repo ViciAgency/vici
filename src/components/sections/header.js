@@ -1,13 +1,15 @@
 import Link from "next/link";
 import MobileMenu from "@/components/mobile-menu";
+import ScrollHeader from "@/components/scroll-header";
 import { nav } from "@/content/site";
 
 // Shared by the home page, the Insights pages and the privacy policy. Below
-// tablet width the nav moves into a Menu button (mobile-menu.js). Link keeps moves between
+// tablet width the nav moves into a Menu button (mobile-menu.js), and the
+// header comes back when you scroll up (scroll-header.js). Link keeps moves between
 // them in-app; links to a section of the home page scroll to it.
 export default function Header() {
   return (
-    <header className="wrap relative z-[2] flex items-center justify-between gap-4 bg-ink py-[22px] text-white md:grid md:grid-cols-[1fr_auto_1fr]">
+    <ScrollHeader className="wrap flex items-center justify-between gap-4 bg-ink py-[22px] text-white md:grid md:grid-cols-[1fr_auto_1fr]">
       <Link href="/" className="font-display text-xl font-bold tracking-[0.08em]">
         VICI
       </Link>
@@ -27,6 +29,6 @@ export default function Header() {
         </Link>
         <MobileMenu />
       </div>
-    </header>
+    </ScrollHeader>
   );
 }

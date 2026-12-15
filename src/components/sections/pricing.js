@@ -105,7 +105,17 @@ export default function Pricing() {
       <div className="wrap section-y">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="meta mb-5 text-dim-3">Pricing</div>
+            <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <span className="meta text-dim-3">Pricing</span>
+              {/* Up here, before the crossed-out prices it explains. Phones
+                  drop "Launch prices ·" so the pill stays on one line. */}
+              <span className="meta inline-flex items-center gap-2 rounded-full border border-amber px-3 py-1.5 whitespace-nowrap text-amber">
+                <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
+                <span>
+                  <span className="hidden sm:inline">Launch prices · </span>25% off until {launchOfferEnds}
+                </span>
+              </span>
+            </div>
             <h2 className="h2">Simple, fixed&nbsp;prices.</h2>
           </div>
           <p className="m-0 max-w-[400px] text-base leading-normal text-soft">
@@ -125,7 +135,7 @@ export default function Pricing() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-8">
-            <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">Free</span>
+            <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">¥0</span>
             <a
               href="#contact"
               className="btn-primary inline-flex min-h-14 items-center gap-3 rounded-full px-[26px] font-medium"
@@ -145,8 +155,10 @@ export default function Pricing() {
 
         {/* Your quote: an example, printed as a receipt */}
         <PartHead title="Your quote" note="Example" />
+        {/* On phones the left column dissolves ("contents"), so the receipt can
+            come right after the intro and "What we don't promise" goes last. */}
         <div className="grid items-start gap-12 md:grid-cols-2">
-          <div className="flex flex-col gap-14 md:pt-10">
+          <div className="contents md:flex md:flex-col md:gap-14 md:pt-10">
             <div>
               <p className="m-0 max-w-[460px] text-[length:clamp(20px,1.8vw,26px)] leading-[1.3] tracking-[-0.02em] text-soft">
                 You&apos;ll receive a detailed quote before the work starts. We charge 50% upfront
@@ -169,7 +181,7 @@ export default function Pricing() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div className="order-last md:order-none">
               <PartHead title="What we don't promise" />
               <p className="m-0 max-w-[460px] text-[15px] leading-normal text-soft">{noPromise}</p>
             </div>
@@ -178,9 +190,7 @@ export default function Pricing() {
         </div>
 
         <p className="mt-10 mb-0 text-sm leading-relaxed text-dim-3">
-          Launch prices: 25% off until{" "}
-          <strong className="font-semibold text-amber">{launchOfferEnds}</strong>. All prices exclude
-          tax. If you ask for something new during a project, we quote it separately before doing&nbsp;it.
+          All prices exclude tax. If you ask for something new during a project, we quote it separately before doing&nbsp;it.
         </p>
       </div>
     </section>
