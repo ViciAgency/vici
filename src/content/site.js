@@ -222,14 +222,16 @@ export const team = [
       { name: "Español", lang: "es" },
     ],
   },
-  {
-    name: "Nomin Erdene",
-    role: "Co-founder · Engineer · ",
-    langs: [
-      { name: "日本語", lang: "ja" },
-      { name: "English", lang: "en" },
-    ],
-  },
+  // Nomin is left off the site for now (December 2026). To bring her back,
+  // put this entry back in the list:
+  // {
+  //   name: "Nomin Erdene",
+  //   role: "Co-founder · Engineer · ",
+  //   langs: [
+  //     { name: "日本語", lang: "ja" },
+  //     { name: "English", lang: "en" },
+  //   ],
+  // },
 ];
 
 export const contact = {

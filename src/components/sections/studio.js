@@ -59,8 +59,9 @@ export function About() {
           <div>
             <h2 className="h2">About&nbsp;us</h2>
             <p className="mt-6 mb-12 max-w-[460px] text-[17px] leading-[1.55] text-soft">
-              We&apos;ve been engineers for more than ten years combined, so you won&apos;t be
-              paying us to learn, and you won&apos;t need to learn anything technical&nbsp;either.
+              Vici was founded by two engineers with more than ten years of combined experience,
+              with the goal of using AI to help food businesses save time without
+              compromising&nbsp;quality.
             </p>
             {team.map((m) => (
               <div
