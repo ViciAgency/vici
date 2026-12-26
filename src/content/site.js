@@ -15,107 +15,124 @@ export const nav = [
 
 // logo is the file name in public/logos.
 export const tools = [
-  { name: "Shopify", logo: "shopify" },
-  { name: "Instagram", logo: "instagram" },
-  { name: "Google Maps", logo: "googlemaps" },
-  { name: "ChatGPT", logo: "chatgpt" },
-  { name: "Gemini", logo: "gemini" },
+  { name: "Next.js", logo: "nextdotjs" },
+  { name: "WordPress", logo: "wordpress" },
+  { name: "Vercel", logo: "vercel" },
+  { name: "Figma", logo: "figma" },
+  { name: "Google Analytics", logo: "googleanalytics" },
+  { name: "Search Console", logo: "googlesearchconsole" },
 ];
 
-// Pricing card features shown with a ✦ instead of the ✓, and the shimmer from
-// "Our ✦AI-native workflow".
-const aiSearch = "Optimized for AI search (ChatGPT, Gemini, etc.)";
-const geoCheck = "GEO check (is your store agent-friendly?)";
-const monthlyGeoCheck = "Monthly GEO check";
-export const highlightedFeatures = [aiSearch, geoCheck, monthlyGeoCheck];
-
-// Pricing. Prices are placeholders carried over from the old packages (launch price + crossed-out "was").
-export const pricing = {
-  entry: {
-    name: "Free store check",
-    desc: "Send us your store link and we'll send back the five things we'd fix first.",
-    // Shown on its own line under desc.
-    noStore: "No store yet? Tell us about your business and we'll help you get started.",
-    cta: "Send us your store",
+// How a project goes, under the line in "Six steps, no surprises." Every text
+// is a promise: keep them the same as pricing and the FAQ.
+export const steps = [
+  {
+    name: "Discovery",
+    desc: "You tell us about your business and the problem you're trying to\u00a0solve.",
   },
+  {
+    name: "Quote",
+    desc: "We send you a detailed quote. You pay 50% once you accept\u00a0it.",
+  },
+  {
+    name: "Design",
+    desc: "You send us your logo, text and photos. Don't have them all? We'll\u00a0help.",
+  },
+  {
+    name: "Build",
+    desc: "We turn the design into a fast, secure website. You can check it before it goes\u00a0live.",
+  },
+  {
+    name: "Launch",
+    desc: "We put it live, and check that everything works. You pay the other 50% after\u00a0that.",
+  },
+  {
+    name: "Aftercare",
+    desc: "If something isn't right, we fix it for free, for at least 30\u00a0days.",
+  },
+];
+
+// Pricing. One card per website we build, a last card for everything else
+// (quoted), then monthly care in a band below. No discounts for now.
+export const pricing = {
   projects: [
     {
-      name: "New Shopify store",
-      for: "You don't sell online yet, or you're moving from another platform.",
-      time: "About 3–4 weeks",
+      name: "One-page site",
+      for: "You need a simple, professional site, and you need it soon.",
+      time: "About 1–2 weeks",
+      from: true,
+      price: "¥100,000",
+      features: [
+        "One page, styled to your brand",
+        "Secure from day one",
+        "Fast on phones and computers",
+        "Contact form and SEO basics",
+        "30 days of free fixes",
+      ],
+    },
+    {
+      name: "Company site",
+      for: "You need a proper company site, with a page for everything you do.",
+      time: "About 4–6 weeks",
       from: true,
       price: "¥300,000",
-      was: "¥400,000",
       featured: true,
       features: [
-        aiSearch,
-        "Theme set up and styled to your brand",
-        "Up to 30 products added",
-        "Payments and shipping set up",
-        "Pickup and delivery options",
-        "Google and Instagram connected",
+        "Up to 8 pages, styled to your brand",
+        "Secure from day one",
+        "Fast on phones and computers",
+        "Contact form, SEO and analytics set up",
         "30 days of free fixes",
       ],
     },
     {
-      name: "Custom design store",
-      for: "You want a design nobody else has, or features a theme can't do.",
-      time: "6 weeks or more",
+      name: "Premium site",
+      for: "You want a fully custom site that shows your brand in every detail.",
+      time: "8 weeks or more",
       from: true,
-      price: "¥750,000",
-      was: "¥1,000,000",
+      price: "¥1,000,000",
       features: [
-        aiSearch,
-        "Design made from scratch",
-        "Custom sections and features",
-        "Built around your brief",
-        "Everything in New Shopify store",
-        "30 days of free fixes",
-      ],
-    },
-    {
-      name: "Store audit",
-      for: "Your store is live, but something isn't working and you want to know what.",
-      time: "About 1 week",
-      price: "¥60,000",
-      was: "¥80,000",
-      features: [
-        geoCheck,
-        "Speed and phone check",
-        "Google and SEO basics",
-        "Checkout and payments tested",
-        "Accessibility check",
-        "A written list of what to fix first",
-        "Fee comes off your project if you hire us",
+        "Creative direction workshop",
+        "As many pages as you need",
+        "Custom features (ecommerce, booking, etc.)",
+        "Everything in the Company site",
+        "60 days of free fixes",
       ],
     },
   ],
-  // Shown as the last card in the row with the projects.
+  // The last card in the row: everything that isn't a package. No price and
+  // no checklist: one line in white, one in grey, then the button.
+  other: {
+    label: "Custom quote",
+    title: "Need something else?",
+    note: "Tell us what you need, and we'll send you a fixed\u00a0price.",
+    cta: "Get a quote",
+  },
+  // Shown in a band under the cards. Maintenance only: anything new is quoted.
   care: {
     name: "Monthly care",
-    for: "You change things often, like products, prices or seasonal items.",
-    time: "No minimum term",
+    for: "Your site is live, and you want someone looking after\u00a0it.",
+    time: "Cancel anytime",
     monthly: true,
+    from: true,
     price: "¥45,000",
-    was: "¥60,000",
     features: [
-      monthlyGeoCheck,
-      "Theme and app updates checked",
-      "Up to 4 hours of changes a month",
-      "New products and pages added for you",
-      "Help when something breaks",
+      "Up to 4 hours of maintenance a month",
+      "Monthly site check: speed, errors, security",
+      "Updates checked and installed",
+      "Fixes when something breaks",
     ],
+    // Shown under the features, so nobody reads the hours as "anything goes".
+    extra: "New pages and features are quoted separately.",
   },
   notIncluded: [
-    "Your Shopify plan, paid to Shopify each month",
-    "Paid apps or premium themes, if you choose any",
-    "Product photography",
+    "Your domain name, paid once a year",
+    "Paid plugins, fonts or stock photos, if you choose any",
+    "Photography",
   ],
   noPromise:
-    "We make it easy for AI agents to find your products, but we can't promise a number of sales, and we don't control where your store shows up in AI search.",
+    "We can't promise more sales, more visitors or a spot on Google. Anyone who does is guessing.",
 };
-
-export const launchOfferEnds = "10 January 2027";
 
 // Ways to pay a Square invoice, shown under the line about the quote. Logos
 // are 38×24 badges in public/logos/payments, from Shopify's payment_icons
@@ -130,78 +147,67 @@ export const paymentMethods = [
 ];
 
 export const stats = [
-  { value: "Same day", label: "for small changes" },
-  { value: "¥0", label: "for your first store check" },
-  { value: "30 days", label: "of free fixes after any job" },
+  { value: "1–2 weeks", label: "for a one-page site" },
+  { value: "4–6 weeks", label: "for a company site" },
+  { value: "30 days", label: "of free fixes after launch" },
 ];
 
 export const services = [
   {
-    quote: "“We're not on Shopify yet.”",
-    name: "New Shopify builds",
-    desc: "We set up your store, add your products and get it ready to take orders.",
+    quote: "“We don't have a website yet.”",
+    name: "New websites",
+    desc: "We design and build your site, from a single page to a full company\u00a0site.",
   },
   {
-    quote: "“We get likes on Instagram, but no orders.”",
-    name: "Instagram selling",
-    desc: "We connect your store to Instagram, so people can tap a product in your post and buy it.",
+    quote: "“Our website looks like it's from 2015.”",
+    name: "Redesigns",
+    desc: "We bring it up to date: a modern design, faster pages and better\u00a0security.",
   },
   {
-    quote: "“Does ChatGPT even know we exist?”",
-    name: "AI search (GEO)",
-    desc: "We make your products easy for ChatGPT and Gemini to read, and check where your store shows up.",
+    quote: "“Our web person disappeared.”",
+    name: "Handovers",
+    desc: "We take it over, fix what's broken and look after it from\u00a0here.",
   },
   {
-    quote: "“We have a store, but it needs some work.”",
+    quote: "“We just need a few changes, not a whole new site.”",
     name: "Fixes & updates",
-    desc: "We fix what's broken and make the changes you need, usually the same day.",
+    desc: "We fix what's broken and make the changes you need, without a whole new\u00a0site.",
   },
   {
-    quote: "“It's live, but nobody's buying.”",
-    name: "Audits",
-    desc: "We go through your store and tell you what's stopping people from buying.",
-  },
-  {
-    quote: "“Nobody has time to look after it.”",
+    quote: "“We don't want to worry about our website.”",
     name: "Monthly care",
-    desc: "We keep your store up to date and handle changes for you every month.",
+    desc: "For a fixed monthly fee, we keep your site updated, secure and\u00a0working.",
   },
-];
-
-// "How it works": a same-day update told as a chat. `from` is "them" (the
-// owner) or "us".
-export const conversation = [
-  { from: "them", time: "10:02", text: "Hi! Can you add our new winter cookie box? Photo attached, ¥2,400." },
-  { from: "us", time: "10:05", text: "Sure. We'll send you a preview before lunch." },
-  { from: "us", time: "12:10", text: "Here's the preview. Take a look when you have a minute." },
-  { from: "them", time: "13:40", text: "Looks good! Can you call it Snow Cookie Box instead?" },
-  { from: "us", time: "13:52", text: "Done. It's live on your store now." },
 ];
 
 export const faqs = [
   {
-    q: "Do I need to know anything technical?",
+    q: "Do I need to know anything\u00a0technical?",
     a: "No. You tell us what you want in a message, and we do the rest.",
   },
   {
-    q: "What's GEO?",
-    a: "It stands for generative engine optimization. We set up your store so AI tools like ChatGPT and Gemini can read your products and understand what you sell.",
+    q: "Do you only work with businesses in\u00a0Japan?",
+    a: "No. We do everything online, by message and video call, so it doesn't matter where you\u00a0are.",
   },
   {
-    q: "Someone else built our store. Can you still work on it?",
-    a: "Yes. Most of our work will be on stores we didn't build. We start with a free store check to see what's there.",
+    q: "What do you need from us?",
+    a: "Mostly your content: logo, text and photos. We'll send you a short checklist when we\u00a0start.",
   },
   {
-    q: "How fast are small changes?",
-    a: "Usually the same day. Bigger changes take longer, and we tell you how long before we start.",
+    q: "Someone else built our website. Can\u00a0you\u00a0take it over?",
+    a: "Yes, whether it's on WordPress, Shopify or something else. First we get access sorted and make a backup, then we take it from\u00a0there.",
   },
   {
-    q: "Can we talk in Japanese?",
-    a: "In some cases, yes.",
+    q: "What does monthly care cover?",
+    a: "Site checks, updates and fixes when something breaks, up to 4 hours a month. New pages and features are quoted\u00a0separately.",
   },
   {
-    q: "Who owns the store?",
-    a: "You do. The Shopify account, the domain and everything on them are in your name.",
+    q: "Can you create an online store?",
+    a: "Yes. If you want to sell online, we build your store on Shopify, and teach you everything you need to run\u00a0it.",
+  },
+  {
+    q: "What happens if we stop working with\u00a0you?",
+    a: "You keep everything: the site, the domain and all your content. If you move to another agency, we'll move the site wherever you need and help with the\u00a0handover.",
   },
 ];
 
@@ -222,16 +228,14 @@ export const team = [
       { name: "Español", lang: "es" },
     ],
   },
-  // Nomin is left off the site for now (December 2026). To bring her back,
-  // put this entry back in the list:
-  // {
-  //   name: "Nomin Erdene",
-  //   role: "Co-founder · Engineer · ",
-  //   langs: [
-  //     { name: "日本語", lang: "ja" },
-  //     { name: "English", lang: "en" },
-  //   ],
-  // },
+  {
+    name: "Nomin Erdene",
+    role: "Co-founder · Engineer · ",
+    langs: [
+      { name: "日本語", lang: "ja" },
+      { name: "English", lang: "en" },
+    ],
+  },
 ];
 
 export const contact = {

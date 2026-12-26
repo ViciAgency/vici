@@ -1,5 +1,4 @@
 import Contact from "@/components/sections/contact";
-import Conversation from "@/components/sections/conversation";
 import Faq from "@/components/sections/faq";
 import Header from "@/components/sections/header";
 import Hero from "@/components/sections/hero";
@@ -9,7 +8,12 @@ import Services from "@/components/sections/services";
 import { About, SmallOnPurpose } from "@/components/sections/studio";
 import Tokyo from "@/components/sections/tokyo";
 import Tools from "@/components/sections/tools";
+import SectionJumps from "@/components/section-jumps";
 import StructuredData from "@/components/structured-data";
+
+// The canonical URL tells search engines that www.viciagency.jp is the main
+// address. The rest of the homepage's tags come from src/app/layout.js.
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -17,7 +21,8 @@ export default function Home() {
     // horizontal scroll, without breaking position: sticky inside the page.
     <div className="w-full overflow-clip bg-ink font-sans text-ink">
       <StructuredData />
-      <Header />
+      <SectionJumps />
+      <Header current="/" />
       <main>
         <Hero />
         <Tools />
@@ -25,7 +30,6 @@ export default function Home() {
         <Pricing />
         <Manifesto />
         <Services />
-        <Conversation />
         <SmallOnPurpose />
         <About />
         <Faq />

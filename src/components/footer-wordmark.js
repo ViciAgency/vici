@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { VICI_MASK } from "@/components/vici-mask";
-import { prefersReducedMotion, usePointer } from "@/lib/motion";
+import { useMouse, useMouseEffects } from "@/lib/motion";
 
 let decodedMask = null;
 const getMask = () => {
@@ -16,18 +16,19 @@ const getMask = () => {
 };
 
 // Giant "VICI" at the foot of the page, made of particles that scatter
-// away from the pointer and spring back. Before the particles are built it
-// shows as dotted text, which is also what it falls back to without JS.
+// away from the mouse and spring back. On phones and tablets they stay in
+// place. Before the particles are built it shows as dotted text, which is also
+// what it falls back to without JS.
 export default function FooterWordmark() {
   const boxRef = useRef(null);
   const canvasRef = useRef(null);
-  const pointer = usePointer();
+  const mouse = useMouse();
+  const moves = useMouseEffects();
 
   useEffect(() => {
     const box = boxRef.current;
     const cv = canvasRef.current;
     const ctx = cv.getContext("2d");
-    const reduced = prefersReducedMotion();
     let parts = [];
     let FW = 0;
     let FH = 0;
@@ -63,8 +64,8 @@ export default function FooterWordmark() {
             parts.push({
               hx: x,
               hy: y,
-              x: reduced ? x : x + (Math.random() - 0.5) * 300,
-              y: reduced ? y : y + FH * 0.6,
+              x: moves ? x + (Math.random() - 0.5) * 300 : x,
+              y: moves ? y + FH * 0.6 : y,
               vx: 0,
               vy: 0,
             });
@@ -73,14 +74,14 @@ export default function FooterWordmark() {
       }
       if (!parts.length) return;
       box.style.backgroundImage = "none";
-      if (reduced) paint();
+      if (!moves) paint();
     };
 
-    // Each frame: push particles away from the pointer, spring them home.
+    // Each frame: push particles away from the mouse, spring them home.
     const frame = () => {
       const b = cv.getBoundingClientRect();
-      const lx = pointer.current.x - b.left;
-      const ly = pointer.current.y - b.top;
+      const lx = mouse.current.x - b.left;
+      const ly = mouse.current.y - b.top;
       for (const p of parts) {
         const dx = p.x - lx;
         const dy = p.y - ly;
@@ -109,7 +110,7 @@ export default function FooterWordmark() {
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf && !reduced) raf = requestAnimationFrame(tick);
+      if (visible && !raf && moves) raf = requestAnimationFrame(tick);
     });
     io.observe(box);
 
@@ -130,7 +131,7 @@ export default function FooterWordmark() {
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [pointer]);
+  }, [mouse, moves]);
 
   return (
     <div

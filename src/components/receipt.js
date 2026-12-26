@@ -46,7 +46,7 @@ function Label({ children }) {
 
 // An example quote printed as a till receipt. It prints out of a slot the
 // first time it scrolls into view, then an "Example" stamp lands on it.
-// `project` is a pricing card ({ name, price, was, features });
+// `project` is a pricing card ({ name, price, features });
 // `notIncluded` is a list of strings.
 export default function Receipt({ project, notIncluded }) {
   const boxRef = useRef(null);
@@ -75,8 +75,6 @@ export default function Receipt({ project, notIncluded }) {
   }, []);
 
   const price = toNumber(project.price);
-  const listPrice = project.was ? toNumber(project.was) : price;
-  const discount = listPrice - price;
   const tax = Math.round(price * TAX_RATE);
   const total = price + tax;
   const firstHalf = Math.ceil(total / 2);
@@ -100,7 +98,7 @@ export default function Receipt({ project, notIncluded }) {
             <div className="text-center">
               <div className="font-display text-[28px] leading-none font-bold tracking-[-0.02em]">VICI</div>
               <div className="mt-2 text-[11px] tracking-[0.2em] text-black/55 uppercase">
-                Shopify agency · Tokyo
+                Web agency · Tokyo
               </div>
               <div className="text-[11px] text-black/55">viciagency.jp</div>
             </div>
@@ -112,21 +110,13 @@ export default function Receipt({ project, notIncluded }) {
             </div>
             <Rule />
 
-            <Row label={project.name} value={yen(listPrice)} />
+            <Row label={project.name} value={yen(price)} />
             {/* Phones skip the feature list: the card above already shows it. */}
             {project.features.map((f) => (
               <Small key={f} className="hidden md:block">
                 {f}
               </Small>
             ))}
-            {discount > 0 && (
-              <div className="mt-2">
-                <Row
-                  label={`Launch discount (${Math.round((discount / listPrice) * 100)}%)`}
-                  value={`−${yen(discount)}`}
-                />
-              </div>
-            )}
 
             <Rule />
             <Row label="Subtotal" value={yen(price)} />

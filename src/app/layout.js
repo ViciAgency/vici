@@ -1,6 +1,7 @@
-import { Geist, Geist_Mono, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Suspense } from "react";
 import Analytics from "@/components/analytics";
+import { linkPreview } from "@/lib/link-preview";
 import "./globals.css";
 
 const geist = Geist({
@@ -20,43 +21,23 @@ const spaceGrotesk = Space_Grotesk({
   weight: "700",
 });
 
-// Japanese text (e.g. the 東京 label). Not preloaded: the browser only fetches
-// the slices of the font that the page actually uses.
-const notoSansJp = Noto_Sans_JP({
-  variable: "--font-noto-jp",
-  weight: ["500"],
-  preload: false,
-});
+const title = "Vici — Web agency in Tokyo";
+const description =
+  "Independent web agency in Tokyo. New websites, redesigns and monthly care, at a fixed price.";
 
-const title = "Vici — Shopify agency in Tokyo";
-const description = "We build agent-optimized Shopify stores for food businesses in Tokyo.";
-
-// metadataBase turns the relative URLs below into full ones. The canonical
-// URL tells search engines that www.viciagency.jp is the main address. The
-// preview image is src/app/opengraph-image.png (a shot of the hero, 1200×630);
-// Next adds its tags on its own.
+// metadataBase turns the relative URLs in the metadata into full ones. Each page
+// sets its own canonical URL (the homepage in src/app/page.js), so a page that
+// doesn't, like the 404, doesn't claim to be the homepage.
 export const metadata = {
   metadataBase: new URL("https://www.viciagency.jp"),
   title,
   description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: "Vici",
-    title,
-    description,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image", title, description },
+  ...linkPreview({ title, description, path: "/" }),
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${notoSansJp.variable}`}
-    >
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}>
       {/* Suspense: on the Studio, which is rendered per request, the page
           address is only known then. */}
       <Suspense fallback={null}>

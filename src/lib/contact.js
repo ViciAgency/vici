@@ -5,4 +5,7 @@ export const replyOptions = ["Email", "Phone", "WhatsApp"];
 
 // The longest value each field takes. The form stops typing there, and the
 // action turns down anything longer.
-export const maxLengths = { name: 100, business: 200, email: 254, website: 500, message: 5000 };
+export const maxLengths = { name: 100, email: 254, phone: 40, website: 500, message: 5000 };
+
+// Reply options that need a phone number.
+export const phoneReplies = ["Phone", "WhatsApp"];

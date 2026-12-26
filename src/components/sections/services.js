@@ -9,13 +9,9 @@ export default function Services() {
           <div>
             <h2 className="h2">What we&nbsp;do</h2>
             <p className="mt-6 mb-0 max-w-[340px] text-base leading-normal text-soft">
-              Most stores we see have one of these&nbsp;problems.
+              Every business hits one of these sooner or&nbsp;later.
             </p>
-            <p className="meta mt-8 mb-0 leading-[1.8] text-dim-2">
-              New Shopify builds · Instagram selling · AI&nbsp;search
-              <br />
-              Fixes &amp; updates · Audits · Monthly&nbsp;care
-            </p>
+            <p className="meta mt-8 mb-0 leading-[1.8] text-dim-3">Build · Redesign · Care</p>
           </div>
 
           <div>
@@ -32,14 +28,18 @@ export default function Services() {
                 </span>
                 <span>
                   <span className="block text-xl font-semibold tracking-[-0.02em]">{s.name}</span>
-                  <span className="mt-1.5 block text-[15px] leading-normal text-dim-3">{s.desc}</span>
+                  <span className="mt-1.5 block text-[15px] leading-normal text-dim-3">
+                    {s.desc}
+                  </span>
                 </span>
               </div>
             ))}
             <div className="border-t border-line-2 pt-6 text-[15px] text-soft">
-              <a href="#contact" className="link-muted">
-                Not sure? Start with a{" "}
-                <DrawnCircle className="ml-0.5 text-white">free store check</DrawnCircle>{" "}
+              <a href="#contact" className="link-muted inline-block">
+                Not sure?{" "}
+                <DrawnCircle className="mx-3 my-2 text-white">
+                  Tell us what&apos;s going on
+                </DrawnCircle>{" "}
                 <span className="arr text-white">→</span>
               </a>
             </div>

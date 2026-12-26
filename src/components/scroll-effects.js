@@ -32,16 +32,17 @@ export function DrawPath(props) {
   return <path ref={ref} pathLength="1" {...props} />;
 }
 
-// The amber hand-drawn underline (as under "Hours, not days."). It draws
-// itself in when it scrolls into view. The curve is stretched to the text's
-// width, so a single short word ("old") gets its own, shorter curve: the long
-// one, squeezed that much, would come out too thin.
+// The amber hand-drawn underline (as under "not months."). It draws itself in
+// when it scrolls into view. The curve is stretched to the text's width, so a
+// single short word ("one") gets its own, shorter curve: the long one, squeezed
+// that much, would come out too thin. The line's thickness follows the text
+// size, so text that's smaller than a headline needs `small` for a thicker one.
 const UNDERLINES = {
   long: { viewBox: "0 0 710 40", d: "M6 26 C 110 12, 220 30, 330 20 S 560 10, 704 22" },
   short: { viewBox: "0 0 120 40", d: "M5 25 C 28 15, 52 29, 74 21 S 104 16, 115 22" },
 };
 
-export function DrawnUnderline({ children, short = false }) {
+export function DrawnUnderline({ children, short = false, small = false }) {
   const line = UNDERLINES[short ? "short" : "long"];
   return (
     <span className="relative inline-block">
@@ -50,7 +51,7 @@ export function DrawnUnderline({ children, short = false }) {
         viewBox={line.viewBox}
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute -bottom-[0.12em] -left-[2%] h-[0.22em] w-[104%] overflow-visible"
+        className={`absolute -left-[2%] w-[104%] overflow-visible ${small ? "-bottom-[0.14em] h-[0.4em]" : "-bottom-[0.12em] h-[0.22em]"}`}
       >
         <DrawPath d={line.d} fill="none" stroke="#FF9505" strokeWidth="7" strokeLinecap="round" />
       </svg>
@@ -58,7 +59,7 @@ export function DrawnUnderline({ children, short = false }) {
   );
 }
 
-// The amber hand-drawn circle (as around "free store check"). It draws itself
+// The amber hand-drawn circle (as around "Tell us what's going on"). It draws itself
 // in when it scrolls into view.
 export function DrawnCircle({ children, className = "" }) {
   return (
@@ -68,7 +69,7 @@ export function DrawnCircle({ children, className = "" }) {
         viewBox="0 0 200 60"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute -top-[9px] -left-[7px] h-[calc(100%+18px)] w-[calc(100%+18px)] overflow-visible"
+        className="absolute -top-[10px] -left-[calc(6%+6px)] h-[calc(100%+20px)] w-[calc(112%+12px)] overflow-visible"
       >
         <DrawPath
           d="M150 8 C 90 0, 20 6, 8 28 C 0 48, 60 58, 120 54 C 180 50, 200 34, 188 18 C 178 6, 140 4, 112 8"
@@ -84,7 +85,7 @@ export function DrawnCircle({ children, className = "" }) {
 
 // Two photos that drift and tilt in opposite directions while scrolling.
 // Each entry of `layout` is [maxTranslateY, startRotate, endRotate].
-export function HangingPhotos({ children, layout }) {
+export function HangingPhotos({ children, layout, className = "" }) {
   const ref = useRef(null);
   const cur = useRef(0);
   useFrameWhileVisible(
@@ -102,9 +103,12 @@ export function HangingPhotos({ children, layout }) {
     { enabled: !prefersReducedMotion() },
   );
   // On phones the box follows the screen width, so it stays just tall enough
-  // for the two photos as they move.
+  // for the two photos as they move. className adds to (or overrides) that.
   return (
-    <div ref={ref} className="relative mt-[clamp(56px,6vw,96px)] h-[110vw] md:h-[clamp(560px,62vw,940px)]">
+    <div
+      ref={ref}
+      className={`relative mt-[clamp(56px,6vw,96px)] h-[84vw] md:h-[52vw] ${className}`}
+    >
       {children}
     </div>
   );

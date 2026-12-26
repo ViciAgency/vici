@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 export const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 
@@ -8,12 +8,31 @@ export const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Latest pointer position in viewport coordinates, kept in a ref so that
+// Whether to run the effects that follow the mouse. Not on phones and tablets,
+// where a finger only touches the screen now and then, and not for people who
+// prefer reduced motion. Changes along when the window or the device does.
+const mouseEffects =
+  "(min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const onMouseEffectsChange = (tell) => {
+  const query = window.matchMedia(mouseEffects);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+};
+
+export const useMouseEffects = () =>
+  useSyncExternalStore(
+    onMouseEffectsChange,
+    () => window.matchMedia(mouseEffects).matches,
+    () => false,
+  );
+
+// Latest mouse position in viewport coordinates, kept in a ref so that
 // animation loops can read it without re-rendering.
-export function usePointer() {
+export function useMouse() {
   const pos = useRef({ x: -9999, y: -9999 });
   useEffect(() => {
     const onMove = (e) => {
+      if (e.pointerType !== "mouse") return;
       pos.current.x = e.clientX;
       pos.current.y = e.clientY;
     };

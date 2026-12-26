@@ -5,6 +5,7 @@
   --color-ink: #0a0a0a;
   --color-ink-2: #0f0f0f;
   --color-ink-3: #141414;
+  --color-ink-4: #1f1f1f;
   --color-line: #1e1e1e;
   --color-line-2: #2a2a2a;
   --color-line-3: #3a3a3a;
@@ -17,11 +18,20 @@
   --color-amber: #ff9505;
 }
 
+/* Geist Mono doesn't have "ː" and "ʃ", which are in the pronunciation of Vici
+   (studio.js). This file has only those two, from Noto Sans Mono (SIL Open
+   Font License). It goes first in --font-mono, because Next.js puts an
+   enlarged Arial right behind Geist Mono, which would draw them too big. */
+@font-face {
+  font-family: "Phonetic";
+  src: url("./fonts/phonetic.woff2") format("woff2");
+  unicode-range: U+283, U+2D0;
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: "Phonetic", var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
-  --font-jp: var(--font-noto-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
 html {
@@ -56,10 +66,13 @@ button {
   font: inherit;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-amber);
-  outline-offset: 3px;
+/* Shows people who use the keyboard where they are. In the base layer, so a
+   component can bring its own mark instead, like the contact form's fields. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -85,7 +98,7 @@ button:focus-visible {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.02em;
-    color: #707070;
+    color: var(--color-dim-3);
   }
 
   .h2 {
@@ -147,7 +160,8 @@ button:focus-visible {
     transform: translateX(5px);
   }
 
-  /* Nav link with an amber underline that wipes in. */
+  /* Nav link with an amber underline that wipes in on hover, and stays on for
+     the page you're on (aria-current, see header.js). */
   .nav-link {
     position: relative;
   }
@@ -163,7 +177,8 @@ button:focus-visible {
     transform-origin: right;
     transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -185,95 +200,42 @@ button:focus-visible {
     color: #fff;
   }
 
-  /* "Now booking" dot. */
+  /* "Now booking" dot. The ring is a layer of its own that only grows and
+     fades: the graphics chip does that by itself, while an animated box-shadow
+     (or text-shadow) keeps the whole page busy. */
   .pulse-dot {
+    position: relative;
     animation: vici-pulse 1.8s infinite;
   }
-
-  /* "AI-based workflow": amber text with a band of light sweeping across it,
-     plus a pulsing spark. The sweep runs faster on hover. */
-  .ai-shimmer {
-    background: linear-gradient(
-        100deg,
-        var(--color-amber) 0%,
-        var(--color-amber) 42%,
-        #fff3df 50%,
-        var(--color-amber) 58%,
-        var(--color-amber) 100%
-      )
-      0 0 / 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: ai-sweep 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
-  }
-  .ai-highlight:hover .ai-shimmer {
-    animation-duration: 1.2s;
-  }
-  .ai-spark {
-    display: inline-block;
-    color: var(--color-amber);
-    animation: ai-spark 3.6s ease-in-out infinite;
-  }
-
-  /* LitBorder (the Recommended pricing card): the 1px padding shows this
-     background, so the border glows amber around the cursor over a dimmer
-     amber. */
-  .lit-border {
-    --gx: 50%;
-    --gy: 50%;
-    background:
-      radial-gradient(520px circle at var(--gx) var(--gy), rgb(255 149 5 / var(--lit)), transparent 70%),
-      rgb(255 149 5 / 0.4);
-    transition: --lit 0.5s;
-  }
-  .lit-border[data-lit] {
-    --lit: 1;
-  }
-}
-
-/* Registered so .lit-border can fade its glow in and out. */
-@property --lit {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@keyframes ai-sweep {
-  0% {
-    background-position: 100% 0;
-  }
-  60%,
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes ai-spark {
-  0%,
-  100% {
-    transform: scale(0.8) rotate(0deg);
-    opacity: 0.6;
-  }
-  30% {
-    transform: scale(1.15) rotate(90deg);
-    opacity: 1;
-    text-shadow: 0 0 14px rgba(255, 149, 5, 0.8);
-  }
-  60% {
-    transform: scale(0.8) rotate(180deg);
-    opacity: 0.6;
+  .pulse-dot::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    background: rgba(255, 149, 5, 0.55);
+    opacity: 0;
+    animation: vici-ring 1.8s infinite;
   }
 }
 
 @keyframes vici-pulse {
   0% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(255, 149, 5, 0.55);
   }
   100% {
     opacity: 0.6;
-    box-shadow: 0 0 0 8px rgba(255, 149, 5, 0);
+  }
+}
+
+/* From the 8px dot itself to 8px around it. */
+@keyframes vici-ring {
+  0% {
+    transform: scale(0.3333);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
   }
 }
 
@@ -283,5 +245,6 @@ button:focus-visible {
   *::after {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
   }
 }

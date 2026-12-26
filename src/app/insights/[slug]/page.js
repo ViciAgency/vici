@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PortableText } from "next-sanity";
 import { Image } from "next-sanity/image";
 import { Suspense } from "react";
+import { linkPreview } from "@/lib/link-preview";
 import { getPost, getPosts } from "@/sanity/data";
 import { formatDate } from "@/sanity/format";
 
@@ -20,27 +21,30 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
-  // A cover image makes the link preview; without one, the site's shared
-  // preview image (src/app/opengraph-image.png) does.
+  // The cover image makes the link preview; without one, the site's own does.
+  // Always a JPEG: a PNG can be over 1 MB, and WhatsApp leaves out heavy images.
   const image = post.mainImage?.asset?.url
-    ? { url: `${post.mainImage.asset.url}?w=1200&h=630&fit=crop`, width: 1200, height: 630, alt: post.mainImage.alt }
-    : "/opengraph-image.png";
+    ? {
+        url: `${post.mainImage.asset.url}?w=1200&h=630&fit=crop&fm=jpg`,
+        width: 1200,
+        height: 630,
+        alt: post.mainImage.alt,
+      }
+    : undefined;
   return {
     title: `${post.title} — Vici`,
     description: post.excerpt,
     alternates: { canonical: `/insights/${post.slug}` },
-    openGraph: {
-      type: "article",
+    ...linkPreview({
       title: post.title,
       description: post.excerpt,
-      url: `/insights/${post.slug}`,
+      path: `/insights/${post.slug}`,
+      image,
+      type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
       authors: [post.author],
-      images: [image],
-    },
-    // Without this, X previews would show the home page's title and text.
-    twitter: { title: post.title, description: post.excerpt, images: [image] },
+    }),
   };
 }
 

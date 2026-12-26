@@ -1,9 +1,12 @@
 import Image from "next/image";
-import LitBorder from "@/components/lit-border";
 import Receipt from "@/components/receipt";
-import { highlightedFeatures, launchOfferEnds, paymentMethods, pricing } from "@/content/site";
+import { paymentMethods, pricing } from "@/content/site";
 
 const pad = (i) => String(i + 1).padStart(2, "0");
+
+// Round, like every other button on the site.
+const button =
+  "flex min-h-13 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-medium";
 
 // Label row that opens each part of the section: "Projects ———— Fixed price".
 function PartHead({ title, note }) {
@@ -16,12 +19,11 @@ function PartHead({ title, note }) {
   );
 }
 
-function Price({ price, was, suffix, muted }) {
+function Price({ price, suffix, muted }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2.5">
       <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">{price}</span>
       {suffix && <span className={`text-[15px] ${muted}`}>{suffix}</span>}
-      {was && <s className={`text-[15px] ${muted}`}>{was}</s>}
     </div>
   );
 }
@@ -31,41 +33,32 @@ function Price({ price, was, suffix, muted }) {
 function Check({ children, amber, mark = "✓", className = "" }) {
   return (
     <li className={`flex gap-2.5 py-[7px] text-[15px] leading-[1.4] text-soft ${className}`}>
-      <span className={`w-[1em] shrink-0 text-center ${amber ? "text-amber" : "text-white"}`}>{mark}</span>
+      <span className={`w-[1em] shrink-0 text-center ${amber ? "text-amber" : "text-white"}`}>
+        {mark}
+      </span>
       {children}
     </li>
   );
 }
 
-// One feature in a card's checklist. Highlighted ones have a ✦ instead of the
-// ✓, and the shimmer from "Our ✦AI-native workflow" (styles in globals.css).
-function Feature({ x, amber }) {
-  if (highlightedFeatures.includes(x)) {
-    return (
-      <Check
-        mark={
-          <span className="ai-spark" aria-hidden="true">
-            ✦
-          </span>
-        }
-        className="ai-highlight"
-      >
-        <span className="ai-shimmer">{x}</span>
-      </Check>
-    );
-  }
-  return <Check amber={amber}>{x}</Check>;
-}
-
-// A project, or the monthly care plan (`p.monthly`). The featured one sits in
-// a LitBorder, so its border glows around the cursor.
+// A project. The featured one is a flat, lighter panel with no border: a 1px
+// amber line looked grey on some sides at 150% screen scaling. Its padding is
+// 1px more, to make up for the border the other cards have, so everything
+// lines up across the row.
 function ProjectCard({ p, i }) {
   const f = p.featured;
   const muted = f ? "text-dim-4" : "text-dim-3";
-  const card = (
-    <div className={`flex flex-col gap-6 px-7 py-8 ${f ? "h-full bg-ink-3" : "border border-line bg-ink-2"}`}>
+  return (
+    <div
+      className={`flex flex-col gap-6 ${f ? "relative bg-ink-4 px-[29px] py-[33px]" : "border border-line bg-ink-2 px-7 py-8"}`}
+    >
+      {f && (
+        <span className="meta absolute -top-[11px] left-[29px] bg-amber px-[9px] py-1 text-ink">
+          Recommended
+        </span>
+      )}
       <div className="flex items-baseline justify-between gap-4">
-        <span className={`meta ${f ? "text-amber" : "text-dim-2"}`}>{pad(i)}</span>
+        <span className={`meta ${f ? "text-amber" : "text-dim-3"}`}>{pad(i)}</span>
         <span className={`meta ${muted}`}>{p.time}</span>
       </div>
       <div>
@@ -74,48 +67,93 @@ function ProjectCard({ p, i }) {
       </div>
       <div>
         <div className={`meta mb-1.5 ${muted}`}>{p.from ? "From" : "Fixed price"}</div>
-        <Price price={p.price} suffix={p.monthly && "/mo"} was={p.was} muted={muted} />
+        <Price price={p.price} suffix={p.monthly && "/mo"} muted={muted} />
       </div>
-      <a
-        href="#contact"
-        className={`block px-[18px] py-3.5 text-center text-[15px] ${f ? "btn-primary font-semibold" : "btn-outline"}`}
-      >
-        Get a quote <span className="arr">→</span>
+      <a href="#contact" className={`${button} ${f ? "btn-primary" : "btn-outline"}`}>
+        Get a quote{" "}
+        <span className="arr" aria-hidden="true">
+          →
+        </span>
       </a>
       <ul className={`m-0 list-none border-t p-0 pt-[18px] ${f ? "border-line-2" : "border-line"}`}>
         {p.features.map((x) => (
-          <Feature key={x} x={x} amber={f} />
+          <Check key={x} amber={f}>
+            {x}
+          </Check>
         ))}
       </ul>
     </div>
   );
-  if (!f) return card;
+}
+
+// The last card: anything that isn't a package. On purpose it doesn't look
+// like the others: no fill, a dashed border, and in place of a price and a
+// checklist one large white line and one grey (like "Small on purpose"),
+// with the button at the bottom.
+function OtherCard({ other, i }) {
   return (
-    <LitBorder className="relative">
-      <span className="meta absolute -top-[11px] left-[29px] bg-amber px-[9px] py-1 text-ink">Recommended</span>
-      {card}
-    </LitBorder>
+    <div className="flex flex-col gap-6 border border-dashed border-line-3 px-7 py-8">
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="meta text-dim-3">{pad(i)}</span>
+        <span className="meta text-dim-3">{other.label}</span>
+      </div>
+      <p className="m-0 text-[length:clamp(26px,2.3vw,34px)] leading-[1.1] font-medium tracking-[-0.035em]">
+        <span className="block">{other.title}</span>
+        <span className="mt-3 block text-dim-2">{other.note}</span>
+      </p>
+      <a href="#contact" className={`${button} btn-outline mt-auto`}>
+        {other.cta}{" "}
+        <span className="arr" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </div>
+  );
+}
+
+// Monthly care, as a wide band under the cards: what it is and the price on
+// the left and right, the checklist in two columns underneath.
+function CareBand({ care }) {
+  return (
+    <div className="mb-20 flex flex-col gap-8 border border-line bg-ink-2 px-7 py-8">
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="max-w-[620px]">
+          <div className="text-2xl font-semibold tracking-[-0.03em]">{care.name}</div>
+          <p className="mt-2 mb-0 text-[15px] leading-normal text-dim-3">{care.for}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-8">
+          <div>
+            <div className="meta mb-1.5 text-dim-3">{care.from ? "From" : "Fixed price"}</div>
+            <Price price={care.price} suffix="/mo" muted="text-dim-3" />
+          </div>
+          <a href="#contact" className={`${button} btn-outline w-full sm:w-auto`}>
+            Get a quote{" "}
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-line pt-[18px]">
+        <ul className="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
+          {care.features.map((x) => (
+            <Check key={x}>{x}</Check>
+          ))}
+        </ul>
+        <p className="m-0 mt-3 text-[15px] leading-normal text-dim-3">{care.extra}</p>
+      </div>
+    </div>
   );
 }
 
 export default function Pricing() {
-  const { entry, projects, care, notIncluded, noPromise } = pricing;
+  const { projects, other, care, notIncluded, noPromise } = pricing;
   return (
     <section id="pricing" className="border-t border-line bg-ink text-white">
       <div className="wrap section-y">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <span className="meta text-dim-3">Pricing</span>
-              {/* Up here, before the crossed-out prices it explains. Phones
-                  drop "Launch prices ·" so the pill stays on one line. */}
-              <span className="meta inline-flex items-center gap-2 rounded-full border border-amber px-3 py-1.5 whitespace-nowrap text-amber">
-                <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
-                <span>
-                  <span className="hidden sm:inline">Launch prices · </span>25% off until {launchOfferEnds}
-                </span>
-              </span>
-            </div>
+            <div className="meta mb-5 text-dim-3">Pricing</div>
             <h2 className="h2">Simple, fixed&nbsp;prices.</h2>
           </div>
           <p className="m-0 max-w-[400px] text-base leading-normal text-soft">
@@ -124,34 +162,17 @@ export default function Pricing() {
           </p>
         </div>
 
-        {/* Start here */}
-        <PartHead title="Start here" note="No commitment" />
-        <div className="mb-20 flex flex-wrap items-center justify-between gap-8 border border-line bg-ink-2 px-7 py-8">
-          <div className="max-w-[620px]">
-            <div className="text-2xl font-semibold tracking-[-0.03em]">{entry.name}</div>
-            <p className="mt-2 mb-0 text-[15px] leading-normal text-dim-3">
-              {entry.desc}
-              <span className="block">{entry.noStore}</span>
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-8">
-            <span className="text-[40px] leading-none font-semibold tracking-[-0.04em]">¥0</span>
-            <a
-              href="#contact"
-              className="btn-primary inline-flex min-h-14 items-center gap-3 rounded-full px-[26px] font-medium"
-            >
-              {entry.cta} <span className="arr">→</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Projects, then monthly care as the last card */}
-        <PartHead title="Projects and care" note="Fixed price" />
+        {/* What we build, then monthly care in a band below */}
+        <PartHead title="New websites" note="Prices exclude tax" />
         <div className="mb-20 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {[...projects, care].map((p, i) => (
+          {projects.map((p, i) => (
             <ProjectCard key={p.name} p={p} i={i} />
           ))}
+          <OtherCard other={other} i={projects.length} />
         </div>
+
+        <PartHead title="After launch" note={care.time} />
+        <CareBand care={care} />
 
         {/* Your quote: an example, printed as a receipt */}
         <PartHead title="Your quote" note="Example" />
@@ -190,7 +211,8 @@ export default function Pricing() {
         </div>
 
         <p className="mt-10 mb-0 text-sm leading-relaxed text-dim-3">
-          All prices exclude tax. If you ask for something new during a project, we quote it separately before doing&nbsp;it.
+          All prices exclude tax. If you ask for something new during a project, we quote it
+          separately before doing&nbsp;it.
         </p>
       </div>
     </section>

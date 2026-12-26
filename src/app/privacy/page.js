@@ -3,6 +3,7 @@ import FooterBar from "@/components/footer-bar";
 import FooterWordmark from "@/components/footer-wordmark";
 import Header from "@/components/sections/header";
 import { contact } from "@/content/site";
+import { linkPreview } from "@/lib/link-preview";
 
 const title = "Privacy policy — Vici";
 const description = "What personal information Vici collects on viciagency.jp, why, who it goes to, and how to ask us to see or delete it.";
@@ -11,12 +12,11 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy", title, description, images: ["/opengraph-image.png"] },
-  twitter: { title, description, images: ["/opengraph-image.png"] },
+  ...linkPreview({ title, description, path: "/privacy" }),
 };
 
 // Change this date whenever the policy changes.
-const updated = { iso: "2026-12-15", label: "15 December 2026" };
+const updated = { iso: "2026-12-23", label: "23 December 2026" };
 
 const email = (
   <a href={`mailto:${contact.email}`} className="link-underline border-b border-dim-1 text-white">
@@ -65,16 +65,15 @@ export default function PrivacyPage() {
 
           <H2>Who we are</H2>
           <P>
-            Vici is a Shopify agency in Tokyo. It isn&apos;t a registered company yet. Until it is, the person
-            responsible for your personal information is Bruno Silva, Vici&apos;s founder. We&apos;ll give you
-            our address if you ask for it at {email}.
+            Vici is a web agency in Tokyo, run by its founder, Bruno Silva, who is responsible for your
+            personal information. We&apos;ll give you our address if you ask for it at {email}.
           </P>
 
           <H2>What we collect</H2>
           <List>
             <Item>
               <strong className="font-medium text-white">What you send us.</strong> When you use the contact
-              form, we get your name, your business name, your email, your website (if you add it), your message
+              form, we get your name, your email, your phone number and website (if you add them), your message
               and how you&apos;d like us to reply. The same goes for anything you send us by email, phone or
               WhatsApp.
             </Item>

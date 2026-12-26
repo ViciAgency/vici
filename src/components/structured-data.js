@@ -19,18 +19,26 @@ function offer(item, priceSpecification) {
     "@type": "Offer",
     name: plain(item.name),
     description: plain(item.for ?? item.desc),
-    priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "JPY", ...priceSpecification },
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      priceCurrency: "JPY",
+      ...priceSpecification,
+    },
     seller: { "@id": id("business") },
   };
 }
 
 const offers = [
-  offer(pricing.entry, { price: 0 }),
   ...pricing.projects.map((p) =>
     // "From" prices are the lowest a project costs.
     offer(p, p.from ? { minPrice: yen(p.price) } : { price: yen(p.price) }),
   ),
-  offer(pricing.care, { price: yen(pricing.care.price), unitCode: "MON" }),
+  offer(pricing.care, {
+    ...(pricing.care.from
+      ? { minPrice: yen(pricing.care.price) }
+      : { price: yen(pricing.care.price) }),
+    unitCode: "MON",
+  }),
 ];
 
 const data = {
@@ -41,14 +49,22 @@ const data = {
       "@id": id("business"),
       name: "Vici",
       url,
-      description: "We build agent-optimized Shopify stores for food businesses in Tokyo.",
+      description:
+        "Independent web agency in Tokyo. New websites, redesigns and monthly care, at a fixed price.",
       email: contact.email,
       telephone: contact.phone,
       // Our profiles elsewhere, so search engines know they belong to this business.
       sameAs: [contact.linkedin],
       address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
-      areaServed: { "@type": "City", name: "Tokyo" },
-      knowsAbout: ["Shopify", "Generative engine optimization (GEO)", "AI search", "Instagram shopping"],
+      areaServed: [{ "@type": "Country", name: "Japan" }, "Worldwide"],
+      knowsAbout: [
+        "Web design",
+        "Website redesign",
+        "WordPress",
+        "Next.js",
+        "Shopify",
+        "Website maintenance",
+      ],
       founder: team.map((person) => ({
         "@type": "Person",
         name: person.name,
@@ -56,7 +72,7 @@ const data = {
       })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Shopify services",
+        name: "Services",
         itemListElement: offers,
       },
       makesOffer: services.map((s) => ({
