@@ -42,7 +42,11 @@ export default function Turnstile({ resetKey }) {
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onReady={() => setLoaded(true)}
       />
-      <div ref={box} />
+      {/* 20px above and below the box, but only when it shows. While it's empty,
+          its two margins fold into one, and -mt-5 takes that one back. */}
+      <div className="-mt-5 flow-root">
+        <div ref={box} className="my-5 leading-0" />
+      </div>
     </>
   );
 }
