@@ -187,7 +187,7 @@ export const faqs = [
   },
   {
     q: "Do you only work with businesses in\u00a0Japan?",
-    a: "No. We do everything online, by message and video call, so it doesn't matter where you\u00a0are.",
+    a: "No. We do everything by message and phone, so it doesn't matter where you\u00a0are.",
   },
   {
     q: "What do you need from us?",
