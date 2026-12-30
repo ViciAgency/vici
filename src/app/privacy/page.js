@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 // Change this date whenever the policy changes.
-const updated = { iso: "2026-12-23", label: "23 December 2026" };
+const updated = { iso: "2026-12-30", label: "30 December 2026" };
 
 const email = (
   <a href={`mailto:${contact.email}`} className="link-underline border-b border-dim-1 text-white">
@@ -104,14 +104,17 @@ export default function PrivacyPage() {
           </P>
           <List>
             <Item>Resend sends the contact form to our inbox and sends you the confirmation email.</Item>
+            <Item>Cloudflare checks that messages from the contact form aren&apos;t sent by bots.</Item>
             <Item>Microsoft 365 holds our email.</Item>
+            <Item>Typeform collects your answers if you fill in our project questions.</Item>
             <Item>Google runs Google Analytics and Google Tag Manager.</Item>
             <Item>Vercel hosts the website.</Item>
             <Item>If you message us on WhatsApp, the message goes through WhatsApp, run by Meta.</Item>
           </List>
           <P>
-            These companies are based in the United States, so your information may be stored or processed
-            outside Japan. We only share it with someone else if you agree, or if the law requires it.
+            Most of these companies are based in the United States, and Typeform is based in Spain, so your
+            information may be stored or processed outside Japan. We only share it with someone else if
+            you agree, or if the law requires it.
           </P>
 
           <H2>Cookies and Google Analytics</H2>
