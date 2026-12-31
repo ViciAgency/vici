@@ -68,7 +68,7 @@ export const pricing = {
       price: "¥100,000",
       features: [
         "One page, styled to your brand",
-        "Secure from day one",
+        "Text written for you",
         "Fast on phones and computers",
         "Contact form and SEO basics",
         "30 days of free fixes",
@@ -83,7 +83,7 @@ export const pricing = {
       featured: true,
       features: [
         "Up to 8 pages, styled to your brand",
-        "Secure from day one",
+        "Text written for you",
         "Fast on phones and computers",
         "Contact form, SEO and analytics set up",
         "30 days of free fixes",
