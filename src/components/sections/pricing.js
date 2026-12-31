@@ -147,7 +147,7 @@ function CareBand({ care }) {
 }
 
 export default function Pricing() {
-  const { projects, other, care, notIncluded, noPromise } = pricing;
+  const { projects, revisions, other, care, notIncluded, noPromise } = pricing;
   return (
     <section id="pricing" className="border-t border-line bg-ink text-white">
       <div className="wrap section-y">
@@ -164,12 +164,13 @@ export default function Pricing() {
 
         {/* What we build, then monthly care in a band below */}
         <PartHead title="New websites" note="Prices exclude tax" />
-        <div className="mb-20 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
           {projects.map((p, i) => (
             <ProjectCard key={p.name} p={p} i={i} />
           ))}
           <OtherCard other={other} i={projects.length} />
         </div>
+        <p className="mt-6 mb-20 text-sm leading-relaxed text-dim-3">{revisions}</p>
 
         <PartHead title="After launch" note={care.time} />
         <CareBand care={care} />

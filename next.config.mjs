@@ -22,7 +22,7 @@ const nextConfig = {
           // not the full page address.
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // The site never needs the camera, microphone or location.
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
     ];

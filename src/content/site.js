@@ -82,7 +82,7 @@ export const pricing = {
       price: "¥300,000",
       featured: true,
       features: [
-        "Up to 8 pages, styled to your brand",
+        "Up to 5 pages, styled to your brand",
         "Text written for you",
         "Fast on phones and computers",
         "Contact form, SEO and analytics set up",
@@ -91,19 +91,22 @@ export const pricing = {
     },
     {
       name: "Premium site",
-      for: "You want a fully custom site that shows your brand in every detail.",
+      for: "You need a bigger site, where people can buy or book online.",
       time: "8 weeks or more",
       from: true,
       price: "¥1,000,000",
       features: [
-        "Creative direction workshop",
         "As many pages as you need",
-        "Custom features (ecommerce, booking, etc.)",
+        "1 additional language",
+        "Online store or booking system",
         "Everything in the Company site",
         "60 days of free fixes",
       ],
     },
   ],
+  // Small, under the cards.
+  revisions:
+    "If you don't like the design, we revise it up to 3 times. We only start building once you approve\u00a0it.",
   // The last card in the row: everything that isn't a package. No price and
   // no checklist: one line in white, one in grey, then the button.
   other: {
@@ -138,7 +141,7 @@ export const pricing = {
     "We can't promise more sales, more visitors or a spot on Google. Anyone who does is guessing.",
 };
 
-// Ways to pay a Square invoice, shown under the line about the quote. Logos
+// Ways to pay a Stripe invoice, shown under the line about the quote. Logos
 // are 38×24 badges in public/logos/payments, from Shopify's payment_icons
 // (MIT licence).
 export const paymentMethods = [
@@ -207,7 +210,7 @@ export const faqs = [
   },
   {
     q: "Can you create an online store?",
-    a: "Yes. If you want to sell online, we build your store on Shopify, and teach you everything you need to run\u00a0it.",
+    a: "Yes. We build your store on Shopify, with payments and shipping set\u00a0up.",
   },
   {
     q: "What happens if we stop working with\u00a0you?",

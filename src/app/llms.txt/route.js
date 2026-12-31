@@ -49,6 +49,8 @@ const about = [
   "",
   "All prices exclude tax.",
   "",
+  plain(pricing.revisions),
+  "",
   ...pricing.projects.map((p) => card(p, `${p.from ? "from " : ""}${p.price}`) + "\n"),
   `### ${pricing.other.title} Custom quote`,
   "",
