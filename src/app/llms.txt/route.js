@@ -1,4 +1,4 @@
-import { contact, faqs, pricing, services, steps, team } from "@/content/site";
+import { contact, faqs, pricing, services, steps, stepsNote, team } from "@/content/site";
 import { getPosts } from "@/sanity/data";
 import { formatDate } from "@/sanity/format";
 
@@ -40,6 +40,8 @@ const about = [
   ...services.map((s) => `- ${plain(s.name)}: ${plain(s.desc)}`),
   "",
   "## How a project goes",
+  "",
+  plain(stepsNote),
   "",
   ...steps.map((s, i) => `${i + 1}. ${s.name}: ${plain(s.desc)}`),
   "",

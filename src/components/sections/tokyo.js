@@ -1,5 +1,5 @@
 import StepsLine from "@/components/steps-line";
-import { steps } from "@/content/site";
+import { steps, stepsNote } from "@/content/site";
 
 export default function Tokyo() {
   return (
@@ -13,9 +13,7 @@ export default function Tokyo() {
               <span className="block">no&nbsp;surprises.</span>
             </h2>
           </div>
-          <p className="m-0 max-w-[340px] text-base leading-normal text-soft">
-            No guessing. We follow the same tried‑and‑tested process for every&nbsp;project.
-          </p>
+          <p className="m-0 max-w-[340px] text-base leading-normal text-soft">{stepsNote}</p>
         </div>
         <StepsLine steps={steps} />
       </div>

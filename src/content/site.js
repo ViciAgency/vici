@@ -23,6 +23,10 @@ export const tools = [
   { name: "Search Console", logo: "googlesearchconsole" },
 ];
 
+// Next to the headline "Six steps, no surprises."
+export const stepsNote =
+  "No guessing. We follow the same process for every new website and redesign. For smaller jobs, we skip unneeded\u00a0steps.";
+
 // How a project goes, under the line in "Six steps, no surprises." Every text
 // is a promise: keep them the same as pricing and the FAQ.
 export const steps = [
@@ -36,7 +40,7 @@ export const steps = [
   },
   {
     name: "Design",
-    desc: "You send us your logo, text and photos. Don't have them all? We'll\u00a0help.",
+    desc: "You send us your logo and photos, and answer a few questions. We write the text and design the\u00a0site.",
   },
   {
     name: "Build",
@@ -191,7 +195,7 @@ export const faqs = [
   },
   {
     q: "What do you need from us?",
-    a: "Mostly your content: logo, text and photos. We'll send you a short checklist when we\u00a0start.",
+    a: "Your logo and photos, if you have them, and answers to a few questions. We write the text. For smaller jobs, we usually just need access to your\u00a0site.",
   },
   {
     q: "Someone else built our website. Can\u00a0you\u00a0take it over?",
