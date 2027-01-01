@@ -139,7 +139,7 @@ async function Article({ params }) {
       </div>
 
       {post.mainImage?.asset && (
-        <div className="mx-auto mt-12 max-w-[1100px]">
+        <figure className="mx-auto mt-12 mb-0 max-w-[1100px]">
           <Image
             src={post.mainImage}
             alt={post.mainImage.alt || ""}
@@ -148,7 +148,8 @@ async function Article({ params }) {
             preload
             className="h-auto w-full"
           />
-        </div>
+          {post.mainImage.caption && <figcaption className="meta mt-3">{post.mainImage.caption}</figcaption>}
+        </figure>
       )}
 
       <div className="mx-auto mt-10 max-w-[720px]">

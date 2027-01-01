@@ -23,7 +23,7 @@ const cardFields = `
   author,
   publishedAt,
   _updatedAt,
-  mainImage{ alt, hotspot, crop, asset->{ _id, url, metadata{ lqip, dimensions } } }
+  mainImage{ alt, caption, hotspot, crop, asset->{ _id, url, metadata{ lqip, dimensions } } }
 `;
 
 const postsQuery = defineQuery(`*[${published}] | order(publishedAt desc){ ${cardFields} }`);

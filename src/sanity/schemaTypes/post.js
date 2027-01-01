@@ -56,6 +56,11 @@ export const post = defineType({
           type: "string",
           validation: (rule) => rule.required(),
         }),
+        defineField({
+          name: "caption",
+          description: "Optional. Shown below the image on the article page.",
+          type: "string",
+        }),
       ],
     }),
     defineField({
